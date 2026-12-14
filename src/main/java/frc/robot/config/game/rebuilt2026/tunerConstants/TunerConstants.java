@@ -121,8 +121,7 @@ public class TunerConstants {
     // All swerve devices must share the same CAN bus
     kCANBus =
         new CANBus(
-            robotProperties.getProperty("ctre.canbus.name", ""),
-            robotProperties.getProperty("ctre.canbus.hootFilePath", "./logs/example.hoot"));
+            robotProperties.getProperty("ctre.canbus.name", ""));
 
     // Theoretical free speed (m/s) at 12 V applied output;
     // This needs to be tuned to your individual robot
@@ -171,7 +170,6 @@ public class TunerConstants {
 
     DrivetrainConstants =
         new SwerveDrivetrainConstants()
-            .withCANBusName(kCANBus.getName())
             .withPigeon2Id(kPigeonId)
             .withPigeon2Configs(pigeonConfigs);
 

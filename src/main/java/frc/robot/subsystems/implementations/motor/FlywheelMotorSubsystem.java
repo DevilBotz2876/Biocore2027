@@ -1,11 +1,11 @@
 package frc.robot.subsystems.implementations.motor;
 
 import org.wpilib.math.util.Units;
-import org.wpilib.util.sendable.SendableBuilder;
 import org.wpilib.smartdashboard.Mechanism2d;
 import org.wpilib.smartdashboard.MechanismLigament2d;
 import org.wpilib.smartdashboard.MechanismRoot2d;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.telemetry.Telemetry;
+
 import frc.robot.io.interfaces.MotorIO;
 import frc.robot.subsystems.interfaces.Flywheel;
 import java.util.ArrayList;
@@ -45,8 +45,6 @@ public class FlywheelMotorSubsystem extends MotorSubsystem implements Flywheel {
                   15,
                   settings.color)));
     }
-
-    SmartDashboard.putData(getName() + "/2D Simulation", mech2d);
   }
 
   @Override
@@ -65,6 +63,7 @@ public class FlywheelMotorSubsystem extends MotorSubsystem implements Flywheel {
       segment.setAngle(angleOffset + currentSimAngle);
       angleOffset += 360 / 4;
     }
+    Telemetry.log(getName() + "/2D Simulation", mech2d);
   }
 
   @Override
@@ -97,16 +96,16 @@ public class FlywheelMotorSubsystem extends MotorSubsystem implements Flywheel {
         <= settings.targetVelocityToleranceInRPMs);
   }
 
-  @Override
-  public void initSendable(SendableBuilder builder) {
-    super.initSendable(builder);
-    builder.addDoubleProperty(
-        "feedforward/Ks", () -> null == settings ? 0 : settings.feedforward.getKs(), this::setFFKs);
-    builder.addDoubleProperty(
-        "feedforward/Kv", () -> null == settings ? 0 : settings.feedforward.getKv(), this::setFFKv);
-    builder.addDoubleProperty(
-        "feedforward/Ka", () -> null == settings ? 0 : settings.feedforward.getKa(), this::setFFKa);
-  }
+  // @Override
+  // public void initSendable(SendableBuilder builder) {
+  //   super.initSendable(builder);
+  //   builder.addDoubleProperty(
+  //       "feedforward/Ks", () -> null == settings ? 0 : settings.feedforward.getKs(), this::setFFKs);
+  //   builder.addDoubleProperty(
+  //       "feedforward/Kv", () -> null == settings ? 0 : settings.feedforward.getKv(), this::setFFKv);
+  //   builder.addDoubleProperty(
+  //       "feedforward/Ka", () -> null == settings ? 0 : settings.feedforward.getKa(), this::setFFKa);
+  // }
 
   private void setFFKs(double Ks) {
     settings.feedforward.setKs(Ks);

@@ -3,11 +3,10 @@ package frc.robot.subsystems.implementations.motor;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.math.trajectory.TrapezoidProfile.State;
-import org.wpilib.util.sendable.SendableBuilder;
 import org.wpilib.smartdashboard.Mechanism2d;
 import org.wpilib.smartdashboard.MechanismLigament2d;
 import org.wpilib.smartdashboard.MechanismRoot2d;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.telemetry.Telemetry;
 import org.wpilib.util.Color;
 import org.wpilib.util.Color8Bit;
 import frc.robot.io.interfaces.MotorIO;
@@ -58,8 +57,6 @@ public class ElevatorMotorSubsystem extends MotorSubsystem implements Elevator {
                 90,
                 sim2dSize / 8,
                 settings.color));
-
-    SmartDashboard.putData(getName() + "/2D Simulation", mech2d);
   }
 
   @Override
@@ -85,6 +82,7 @@ public class ElevatorMotorSubsystem extends MotorSubsystem implements Elevator {
 
     // We get the current linear position of the motor and update the 2D sim accordingly
     elevatorSegment.setLength(inputs.positionMeters * 64);
+    Telemetry.log(getName() + "/2D Simulation", mech2d);
   }
 
   @Override
@@ -132,24 +130,24 @@ public class ElevatorMotorSubsystem extends MotorSubsystem implements Elevator {
         <= settings.targetHeightToleranceInMeters);
   }
 
-  @Override
-  public void initSendable(SendableBuilder builder) {
-    super.initSendable(builder);
-    builder.addDoubleProperty(
-        "motionProfile/maxVelocity (meters per sec)", this::getMaxVelocity, this::setMaxVelocity);
-    builder.addDoubleProperty(
-        "motionProfile/maxAcceleration (meters per sec^2)",
-        this::getMaxAcceleration,
-        this::setMaxAcceleration);
-    builder.addDoubleProperty(
-        "feedforward/Ks", () -> null == settings ? 0 : settings.feedforward.getKs(), this::setFFKs);
-    builder.addDoubleProperty(
-        "feedforward/Kg", () -> null == settings ? 0 : settings.feedforward.getKg(), this::setFFKg);
-    builder.addDoubleProperty(
-        "feedforward/Kv", () -> null == settings ? 0 : settings.feedforward.getKv(), this::setFFKv);
-    builder.addDoubleProperty(
-        "feedforward/Ka", () -> null == settings ? 0 : settings.feedforward.getKa(), this::setFFKa);
-  }
+  // @Override
+  // public void initSendable(SendableBuilder builder) {
+  //   super.initSendable(builder);
+  //   builder.addDoubleProperty(
+  //       "motionProfile/maxVelocity (meters per sec)", this::getMaxVelocity, this::setMaxVelocity);
+  //   builder.addDoubleProperty(
+  //       "motionProfile/maxAcceleration (meters per sec^2)",
+  //       this::getMaxAcceleration,
+  //       this::setMaxAcceleration);
+  //   builder.addDoubleProperty(
+  //       "feedforward/Ks", () -> null == settings ? 0 : settings.feedforward.getKs(), this::setFFKs);
+  //   builder.addDoubleProperty(
+  //       "feedforward/Kg", () -> null == settings ? 0 : settings.feedforward.getKg(), this::setFFKg);
+  //   builder.addDoubleProperty(
+  //       "feedforward/Kv", () -> null == settings ? 0 : settings.feedforward.getKv(), this::setFFKv);
+  //   builder.addDoubleProperty(
+  //       "feedforward/Ka", () -> null == settings ? 0 : settings.feedforward.getKa(), this::setFFKa);
+  // }
 
   private double getMaxVelocity() {
     if (null != motionProfileConstraintsMeters) {

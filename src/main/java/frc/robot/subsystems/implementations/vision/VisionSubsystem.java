@@ -1,9 +1,9 @@
 package frc.robot.subsystems.implementations.vision;
 
-import org.wpilib.vision.apriltag.AprilTagFieldLayout;
 import org.wpilib.math.linalg.VecBuilder;
 import org.wpilib.driverstation.MatchState;
 import org.wpilib.driverstation.RobotState;
+import org.wpilib.fields.Field;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.MatchType;
 import org.wpilib.driverstation.DriverStationErrors;
@@ -40,16 +40,16 @@ public class VisionSubsystem extends SubsystemBase implements Vision {
   // for each camera, a map of the seen aprilTags to an set of poseMeasurements with that april tag
   // seen
   private List<Map<Integer, Set<VisionPoseMeasurement>>> cameraTagPoses = new LinkedList<>();
-  private AprilTagFieldLayout fieldLayout;
+  private Field field;
   private Optional<VisionMeasurementConsumer> visionMeasurementConsumer;
 
   private VisionSettings settings;
 
   public VisionSubsystem(
-      AprilTagFieldLayout layout,
+      Field field,
       Optional<VisionMeasurementConsumer> visionMeasurementConsumer,
       VisionSettings settings) {
-    fieldLayout = layout;
+    this.field = field;
     cameras = new LinkedList<>();
     cameraInputs = new LinkedList<>();
     this.visionMeasurementConsumer = visionMeasurementConsumer;
@@ -339,7 +339,7 @@ public class VisionSubsystem extends SubsystemBase implements Vision {
   }
 
   @Override
-  public AprilTagFieldLayout getFieldLayout() {
-    return fieldLayout;
+  public Field getField() {
+    return field;
   }
 }

@@ -6,10 +6,11 @@ package frc.robot;
 
 import com.pathplanner.lib.util.PathPlannerLogging;
 import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.util.Preferences;
+import org.wpilib.preferences.Preferences;
 import org.wpilib.command2.Command;
 import frc.robot.config.game.rebuilt2026.*;
 import frc.robot.util.Elastic;
+
 import java.io.FileReader;
 import java.util.Properties;
 import org.littletonrobotics.junction.Logger;

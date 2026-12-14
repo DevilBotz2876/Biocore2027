@@ -1,6 +1,6 @@
 package frc.robot.subsystems.implementations.vision.camera;
 
-import org.wpilib.vision.apriltag.AprilTagFieldLayout;
+import org.wpilib.fields.Field;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Rotation3d;
@@ -17,7 +17,7 @@ public class CameraPhotonSim extends CameraPhoton {
   public static CameraPhotonSim createCameraPhotonSim(
       Properties properties,
       String name,
-      AprilTagFieldLayout layout,
+      Field field,
       Supplier<Pose2d> poseSupplier) {
 
     Transform3d robotToCamera =
@@ -39,7 +39,7 @@ public class CameraPhotonSim extends CameraPhoton {
 
     CameraSettings settings = CameraSettings.getSettings(properties, name);
 
-    return new CameraPhotonSim(name, robotToCamera, settings, layout, poseSupplier);
+    return new CameraPhotonSim(name, robotToCamera, settings, field, poseSupplier);
   }
 
   private final SimCameraProperties simCameraProperties;
@@ -51,9 +51,9 @@ public class CameraPhotonSim extends CameraPhoton {
       String name,
       Transform3d robotToCamera,
       CameraSettings settings,
-      AprilTagFieldLayout tagLayout,
+      Field field,
       Supplier<Pose2d> poseSupplier) {
-    super(name, robotToCamera, settings, tagLayout);
+    super(name, robotToCamera, settings, field);
     // from last year
     simCameraProperties = new SimCameraProperties();
     simCameraProperties.setCalibration(
@@ -62,14 +62,14 @@ public class CameraPhotonSim extends CameraPhoton {
     simCameraProperties.setAvgLatencyMs(50);
     simCameraProperties.setLatencyStdDevMs(15);
 
-    simCamera = new PhotonCameraSim(getPhotonCamera(), simCameraProperties, tagLayout);
+    simCamera = new PhotonCameraSim(getPhotonCamera(), simCameraProperties, field);
 
     this.poseSupplier = poseSupplier;
 
     // on fist sim camera, make the VisionSystemSim, rest of simulated camera use the same system
     if (simVision == null) {
       simVision = new VisionSystemSim("main");
-      simVision.addAprilTags(tagLayout);
+      simVision.addAprilTags(field);
     }
 
     simVision.addCamera(simCamera, robotToCamera);

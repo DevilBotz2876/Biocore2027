@@ -1,6 +1,8 @@
 package frc.robot.subsystems.controls.elevator;
 
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.telemetry.Telemetry;
+import org.wpilib.tunable.TunableDouble;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.command2.button.CommandXboxController;
@@ -28,9 +30,9 @@ public class ElevatorControls {
         new ElevatorCommand(
             elevator,
             () -> {
-              if (controller.pov(0).getAsBoolean()) {
+              if (controller.dpadRight().getAsBoolean()) {
                 return 0.1;
-              } else if (controller.pov(180).getAsBoolean()) {
+              } else if (controller.dpadLeft().getAsBoolean()) {
                 return -0.1;
               }
               return 0.0;
@@ -39,37 +41,35 @@ public class ElevatorControls {
     /* Add Auto Zero */
     Command autoCalibrateCommand =
         new MotorAutoResetEncoderCommand((Motor) elevator, Constants.autoZeroSettings);
-    SmartDashboard.putData(
+    Tunables.publish(
         subsystem.getName() + "/Commands/Auto Calibrate Elevator", autoCalibrateCommand);
 
-    SmartDashboard.putData(
+    Tunables.publish(
         subsystem.getName() + "/Commands/Elevator To 0.3m\"",
         new ElevatorToPosition(elevator, () -> 0.30));
-    SmartDashboard.putData(
+    Tunables.publish(
         subsystem.getName() + "/Commands/Elevator To 0.6m\"",
         new ElevatorToPosition(elevator, () -> 0.60));
-    SmartDashboard.putData(
+    Tunables.publish(
         subsystem.getName() + "/Commands/Elevator To 0.8m\"",
         new ElevatorToPosition(elevator, () -> 0.80));
-    SmartDashboard.putData(
+    Tunables.publish(
         subsystem.getName() + "/Commands/Elevator To 1.0m\"",
         new ElevatorToPosition(elevator, () -> 1.0));
-    SmartDashboard.putData(
+    Tunables.publish(
         subsystem.getName() + "/Commands/Elevator To 1.2m\"",
         new ElevatorToPosition(elevator, () -> 1.2));
-    SmartDashboard.putData(
+    Tunables.publish(
         subsystem.getName() + "/Commands/Elevator To 1.4m\"",
         new ElevatorToPosition(elevator, () -> 1.4));
 
-    SmartDashboard.putNumber(
+    TunableDouble target = Tunables.addDouble(
         subsystem.getName() + "/Commands/Move To Position/Target", elevator.getCurrentHeight());
-    SmartDashboard.putData(
+    Tunables.publish(
         subsystem.getName() + "/Commands/Move To Position/Move",
         new ElevatorToPosition(
             elevator,
-            () ->
-                SmartDashboard.getNumber(
-                    subsystem.getName() + "/Commands/Move To Position/Target",
-                    elevator.getCurrentHeight())));
+            () -> target.get()
+            ));
   }
 }

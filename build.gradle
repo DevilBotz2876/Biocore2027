@@ -78,6 +78,11 @@ dependencies {
 
     testImplementation 'org.junit.jupiter:junit-jupiter:5.10.1'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // START: AdvantageKit
+    def akitJson = new groovy.json.JsonSlurper().parseText(new File(projectDir.getAbsolutePath() + "/vendordeps/AdvantageKit.json").text)
+    annotationProcessor "org.littletonrobotics.akit:akit-autolog:$akitJson.version"
+    // END: AdvantageKit
 }
 
 test {
@@ -104,4 +109,95 @@ jar {
 // Configure string concat to always inline compile
 tasks.withType(JavaCompile) {
     options.compilerArgs.add '-XDstringConcat=inline'
+}
+
+// START: AdvantageKit
+task(replayWatch, type: JavaExec) {
+    mainClass = "org.littletonrobotics.junction.ReplayWatch"
+    classpath = sourceSets.main.runtimeClasspath
+}
+// END: AdvantageKit
+
+
+tasks.addRule("Pattern: DBBuildPathPlanner-<PROFILE>: builds the robot with the given profile. Requires a corresponding .properties file in \"src/main/resources\".") { String taskName ->
+    if (taskName.startsWith("DBBuildPathPlanner-")){
+        def settingsFile = taskName - "DBBuildPathPlanner-"
+        task(taskName, type: Copy) {
+            // assert that the given config file exists
+            assert file("src/main/resources/pathplanner/" + settingsFile + ".json").exists()
+
+            // proceed, delete old .properties files
+            println "Deleting previous properties files..."
+            delete fileTree('src/main/deploy/pathplanner/'){
+                include 'settings.json'
+            }
+
+            // copy properties file over and build
+            println "Building robot with profile \""  + settingsFile + "\"..."
+            from ('src/main/resources/pathplanner/'){
+                include settingsFile + ".json"
+            }
+
+            into 'src/main/deploy/pathplanner/'
+            rename (settingsFile + ".json", "settings.json")
+        }
+    }
+}
+
+tasks.addRule("Pattern: DBBuild-<PROFILE>: builds the robot with the given profile. Requires a corresponding .properties file in \"src/main/resources\".") { String taskName ->
+    if (taskName.startsWith("DBBuild-")){
+        def configFile = taskName - "DBBuild-"
+        task(taskName, type: Copy) {
+            // assert that the given config file exists
+            assert file("src/main/resources/" + configFile + ".properties").exists()
+
+            // proceed, delete old .properties files
+            println "Deleting previous properties files..."
+            delete fileTree('src/main/deploy'){
+                include '*.properties'
+            }
+
+            // copy properties file over and build
+            println "Building robot with profile \""  + configFile + "\"..."
+            from ('src/main/resources'){
+                include configFile + ".properties"
+            }
+
+            into 'src/main/deploy'
+            rename (configFile + ".properties", "robot_config.properties")
+            dependsOn build
+        }
+    }
+}
+
+tasks.addRule("Pattern: DBBuildDir-<PROFILE>: builds the robot with the given profile. Requires a corresponding .properties file in \"src/main/resources\".") { String taskName ->
+    if (taskName.startsWith("DBBuildDir-")){
+        def configDirName = taskName - "DBBuildDir-"
+        task(taskName, type: WriteProperties) {
+            File configDir
+            configDir = file("src/main/resources/" + configDirName + "/")
+
+            // set destination file to same name as configDirName
+            destinationFile = file("src/main/resources/" + configDirName + ".properties")
+
+            // configDir = file(configFile.absolutePath)
+
+            // copy all properties in dir to destination file
+            Properties robotConfig = new Properties()
+            fileTree(configDir).each { file ->
+                Properties temp = new Properties()
+                temp.load(new FileInputStream(file))
+                properties(temp)
+            }
+            property("robot.name", configDirName.toUpperCase())
+        }
+    }
+}
+
+tasks.register("clean-profiles"){
+    group = "DevilBotz"
+    println "Deleting .properties files..."
+    delete fileTree('src/main/deploy'){
+        include '*.properties'
+    }
 }

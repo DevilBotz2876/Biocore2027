@@ -1,10 +1,12 @@
 package frc.robot.config.game.rebuilt2026;
 
-import static org.wpilib.units.Units.*;
+import java.util.Optional;
+import java.util.Properties;
 
-import com.pathplanner.lib.auto.AutoBuilder;
-import org.wpilib.vision.apriltag.AprilTagFieldLayout;
-import org.wpilib.vision.apriltag.AprilTagFields;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.button.CommandXboxController;
+import org.wpilib.fields.Field;
+import org.wpilib.fields.Fields;
 import org.wpilib.math.controller.ArmFeedforward;
 import org.wpilib.math.controller.ElevatorFeedforward;
 import org.wpilib.math.controller.PIDController;
@@ -13,13 +15,13 @@ import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.system.DCMotor;
-import org.wpilib.smartdashboard.SendableChooser;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.telemetry.Telemetry;
+import org.wpilib.tunable.Selectable;
 import org.wpilib.util.Color8Bit;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.button.CommandXboxController;
+
+import com.pathplanner.lib.auto.AutoBuilder;
+
 import frc.robot.Robot;
-import frc.robot.commands.driveAssist.AssistiveInformationCommand;
 import frc.robot.config.game.rebuilt2026.tunerConstants.TunerConstants;
 import frc.robot.io.implementations.motor.MotorIOArmStub;
 import frc.robot.io.implementations.motor.MotorIOBase.MotorIOBaseSettings;
@@ -30,16 +32,12 @@ import frc.robot.io.implementations.motor.MotorIOSparkMax.SparkMaxSettings;
 import frc.robot.io.implementations.motor.MotorIOStub;
 import frc.robot.io.implementations.motor.MotorIOTalonFx;
 import frc.robot.io.implementations.motor.MotorIOTalonFx.TalonFxSettings;
-import frc.robot.subsystems.controls.arm.IntakeArmControls;
 import frc.robot.subsystems.controls.combination.AutoControls;
 import frc.robot.subsystems.controls.combination.AutoControls.AutoRoutineSettings;
 import frc.robot.subsystems.controls.combination.DriverControls;
 import frc.robot.subsystems.controls.combination.DriverControls.DefenseControlsSettings;
 import frc.robot.subsystems.controls.combination.DriverControls.DriverControlsSettings;
 import frc.robot.subsystems.controls.drive.DriveControls;
-import frc.robot.subsystems.controls.flywheel.ConveyorControls;
-import frc.robot.subsystems.controls.flywheel.IntakeControls;
-import frc.robot.subsystems.controls.flywheel.ShooterControls;
 import frc.robot.subsystems.implementations.drive.DriveBase;
 import frc.robot.subsystems.implementations.drive.DriveSwerveCTRE;
 import frc.robot.subsystems.implementations.drive.DriveSwerveCTRE.DriveSettings;
@@ -57,20 +55,12 @@ import frc.robot.subsystems.interfaces.Flywheel.FlywheelSettings;
 import frc.robot.subsystems.interfaces.SimpleMotor.SimpleMotorSettings;
 import frc.robot.subsystems.interfaces.Vision.VisionSettings;
 import frc.robot.util.Elastic;
-import java.util.Optional;
-import java.util.Properties;
 
 /* Put all constants here with reasonable defaults */
 public class RobotConfig {
   public DriveBase drive;
-  public SendableChooser<Command> autoChooser;
-  public VisionSubsystem vision;
-  public FlywheelMotorSubsystem intakeFlywheel;
-  public FlywheelMotorSubsystem shooterFlywheel;
-  public FlywheelMotorSubsystem indexerFlywheel;
-  public FlywheelMotorSubsystem conveyorFlywheel;
-  public ArmMotorSubsystem intakeArm;
-  public Command assistCommand;
+  public Selectable<Command> autoChooser;
+
 
   public Properties properties;
   // TODO: Add VisionSubsystem Declaration
@@ -86,6 +76,11 @@ public class RobotConfig {
             new DriveSwerveCTRE(
                 new TunerConstants(robotProperties),
                 DriveSettings.getDriveSettings(robotProperties));
+      } else {
+        drive = new DriveBase("Stub");
+        Elastic.sendNotification(
+          new Elastic.Notification()
+              .withDescription("USING DRIVE BASE. UNABLE TO RUN AUTO ROUTINES"));
       }
     } else {
       drive = new DriveBase("Stub");
@@ -99,13 +94,6 @@ public class RobotConfig {
       drive.setPose(new Pose2d(new Translation2d(1, 1), new Rotation2d()));
     }
 
-    intakeFlywheel = createFlywheel(robotProperties, "intakeFlywheel");
-    shooterFlywheel = createFlywheel(robotProperties, "shooterFlywheel");
-    indexerFlywheel = createFlywheel(robotProperties, "indexerFlywheel");
-    conveyorFlywheel = createFlywheel(robotProperties, "conveyorFlywheel");
-    intakeArm = createArm(robotProperties, "intakeArm");
-
-    vision = createVisionSubsystem(robotProperties);
     properties = robotProperties;
     if (robotProperties.containsKey("robot.drive")) {
       if (robotProperties.getProperty("robot.drive").equals("ctre")) {
@@ -114,12 +102,6 @@ public class RobotConfig {
         AutoRoutineSettings autoRoutineSettings =
             AutoRoutineSettings.getAutoRoutineSettings(robotProperties);
         AutoControls.registerNamedCommands(
-            drive,
-            intakeFlywheel,
-            shooterFlywheel,
-            indexerFlywheel,
-            conveyorFlywheel,
-            intakeArm,
             autoRoutineSettings,
             driverSettings);
         this.autoChooser =
@@ -142,48 +124,30 @@ public class RobotConfig {
         DriverControlsSettings.getDriverControlsSettings(properties);
     DriveControls.setupController(drive, mainController);
 
-    IntakeControls.setupMainController(intakeFlywheel, mainController);
-    ShooterControls.setupMainController(shooterFlywheel, indexerFlywheel, mainController);
-    ConveyorControls.setupMainController(conveyorFlywheel, mainController);
-    IntakeArmControls.setupController(intakeArm, mainController);
 
     if (Boolean.parseBoolean(properties.getProperty("robot.isDefenseBot", "false"))) {
       DriverControls.setupDefenseController(
           drive, mainController, DefenseControlsSettings.getDefenseControlsSettings(properties));
     } else {
       DriverControls.setupMainController(
-          drive,
-          intakeFlywheel,
-          shooterFlywheel,
-          indexerFlywheel,
-          conveyorFlywheel,
-          intakeArm,
           mainController,
           driverSettings);
     }
 
     DriverControls.setupAssistController(
-        drive,
-        intakeFlywheel,
-        shooterFlywheel,
-        indexerFlywheel,
-        conveyorFlywheel,
-        intakeArm,
         assistController,
         driverSettings);
 
-    DriverControls.setupPitControls();
+    // DriverControls.setupPitControls();
 
-    DriverControls.setupFlywheelSmartDashboardControl(intakeFlywheel);
-    DriverControls.setupFlywheelSmartDashboardControl(shooterFlywheel);
-    DriverControls.setupFlywheelSmartDashboardControl(indexerFlywheel);
-    DriverControls.setupFlywheelSmartDashboardControl(conveyorFlywheel);
-    DriverControls.setupArmSmartDashboardControl(intakeArm);
-
-    assistCommand = new AssistiveInformationCommand(drive, driverSettings);
+    // DriverControls.setupFlywheelSmartDashboardControl(intakeFlywheel);
+    // DriverControls.setupFlywheelSmartDashboardControl(shooterFlywheel);
+    // DriverControls.setupFlywheelSmartDashboardControl(indexerFlywheel);
+    // DriverControls.setupFlywheelSmartDashboardControl(conveyorFlywheel);
+    // DriverControls.setupArmSmartDashboardControl(intakeArm);
 
     if (null != this.autoChooser) {
-      SmartDashboard.putData("Autonomous", this.autoChooser);
+        Telemetry.log("Autonomous", this.autoChooser);
     }
   }
 
@@ -470,19 +434,20 @@ public class RobotConfig {
 
   private VisionSubsystem createVisionSubsystem(Properties robotProperties) {
     VisionSettings settings = VisionSettings.getSettings(robotProperties);
-
+    VisionSubsystem vision;
+    
     if (Boolean.parseBoolean(robotProperties.getProperty("vision.addDrivetrain"))) {
       vision =
           new VisionSubsystem(
-              AprilTagFieldLayout.loadField(
-                  AprilTagFields.valueOf(robotProperties.getProperty("vision.fieldlayout"))),
+              Field.loadField(
+                  Fields.valueOf(robotProperties.getProperty("vision.fieldlayout"))),
               Optional.of(drive::addVisionMeasurement),
               settings);
     } else {
       vision =
           new VisionSubsystem(
-              AprilTagFieldLayout.loadField(
-                  AprilTagFields.valueOf(robotProperties.getProperty("vision.fieldlayout"))),
+              Field.loadField(
+                  Fields.valueOf(robotProperties.getProperty("vision.fieldlayout"))),
               Optional.empty(),
               settings);
     }
@@ -495,12 +460,12 @@ public class RobotConfig {
         case "photon":
           vision.addCamera(
               CameraPhoton.createCameraPhoton(
-                  robotProperties, cameraName, vision.getFieldLayout()));
+                  robotProperties, cameraName, vision.getField()));
           break;
         case "photonSim":
           vision.addCamera(
               CameraPhotonSim.createCameraPhotonSim(
-                  robotProperties, cameraName, vision.getFieldLayout(), () -> drive.getPose()));
+                  robotProperties, cameraName, vision.getField(), () -> drive.getPose()));
           break;
         default:
           vision.addCamera(CameraBase.createCameraBase(robotProperties, cameraName));

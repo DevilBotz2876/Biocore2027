@@ -25,7 +25,7 @@ public class CameraBase implements Camera {
     return new CameraBase(name, robotToCamera, settings);
   }
 
-  private final Transform3d robotToCamera;
+  private Transform3d robotToCamera;
   private final String name;
   private final CameraSettings settings;
 
@@ -43,6 +43,11 @@ public class CameraBase implements Camera {
   @Override
   public Transform3d getRobotToCamera() {
     return robotToCamera;
+  }
+
+  @Override
+  public void setRobotToCamera(Transform3d transform3d) {
+    robotToCamera = transform3d;
   }
 
   @Override

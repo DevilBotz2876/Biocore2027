@@ -5,8 +5,8 @@ import static org.wpilib.units.Units.Volts;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.math.trajectory.TrapezoidProfile.State;
-import org.wpilib.framework.RobotState;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.telemetry.Telemetry;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.command2.sysid.SysIdRoutine;
@@ -14,6 +14,7 @@ import frc.robot.io.interfaces.MotorIO;
 import frc.robot.io.interfaces.MotorIOInputsAutoLogged;
 import frc.robot.subsystems.interfaces.Motor;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.driverstation.RobotState;
 
 /**
  * The MotorSubsystem class implements the basic functionality of a generic mechanism that uses a
@@ -41,20 +42,19 @@ public class MotorSubsystem extends SubsystemBase implements Motor {
                 (state) -> Logger.recordOutput(getName() + "/SysIdState", state.toString())),
             new SysIdRoutine.Mechanism((voltage) -> runVoltage(voltage.in(Volts)), null, this));
 
-    SmartDashboard.putData(getName() + "/PID", io.getPid());
+    Tunables.publish(getName() + "/PID", io.getPid());
 
-    SmartDashboard.putData(
-        getName() + "/SysID/Dynamic Forward", sysIdDynamic(SysIdRoutine.Direction.kForward));
-    SmartDashboard.putData(
-        getName() + "/SysID/Dynamic Reverse", sysIdDynamic(SysIdRoutine.Direction.kReverse));
-    SmartDashboard.putData(
+    Tunables.publish(
+        getName() + "/SysID/Dynamic Forward", sysIdDynamic(SysIdRoutine.Direction.FORWARD));
+    Tunables.publish(
+        getName() + "/SysID/Dynamic Reverse", sysIdDynamic(SysIdRoutine.Direction.REVERSE));
+    Tunables.publish(
         getName() + "/SysID/Quasistatic Forward",
-        sysIdQuasistatic(SysIdRoutine.Direction.kForward));
-    SmartDashboard.putData(
+        sysIdQuasistatic(SysIdRoutine.Direction.FORWARD));
+    Tunables.publish(
         getName() + "/SysID/Quasistatic Reverse",
-        sysIdQuasistatic(SysIdRoutine.Direction.kReverse));
+        sysIdQuasistatic(SysIdRoutine.Direction.REVERSE));
 
-    SmartDashboard.putData(getName(), this);
   }
 
   @Override
@@ -66,6 +66,7 @@ public class MotorSubsystem extends SubsystemBase implements Motor {
     if (RobotState.isDisabled()) {
       runVoltage(0);
     }
+    Telemetry.log(getName(), this);
   }
 
   @Override

@@ -1,7 +1,7 @@
 package frc.robot.subsystems.controls.drive;
 
 import org.wpilib.math.util.MathUtil;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.command2.InstantCommand;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.command2.button.CommandXboxController;
@@ -29,12 +29,12 @@ public class DriveControls {
      *    Start Button = Toggle Drive Orientation
      */
     controller
-        .back()
-        .and(controller.start().negate())
+        .view()
+        .and(controller.menu().negate())
         .onTrue(new InstantCommand(() -> drive.resetOdometry()));
 
     controller
-        .start()
+        .menu()
         .onTrue(
             new InstantCommand(
                 () ->
@@ -42,7 +42,7 @@ public class DriveControls {
                         !drive.isFieldOrientedDrive()))); // Toggle Drive Orientation
 
     // Reset Field Centric Heading
-    SmartDashboard.putData(
+    Tunables.publish(
         driveSubsystem.getName() + "/Reset Field Centric Heading",
         drive.resetFieldCentricHeading().onlyIf(() -> drive.isFieldOrientedDrive()));
   }

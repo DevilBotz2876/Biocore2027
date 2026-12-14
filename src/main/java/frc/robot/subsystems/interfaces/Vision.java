@@ -1,7 +1,7 @@
 package frc.robot.subsystems.interfaces;
 
-import org.wpilib.vision.apriltag.AprilTagFieldLayout;
 import org.wpilib.math.linalg.Matrix;
+import org.wpilib.fields.Field;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.math.numbers.N1;
@@ -88,6 +88,13 @@ public interface Vision {
     public Transform3d getRobotToCamera();
 
     /**
+     * set the 3D transform from the robot to the camera
+     *
+     * @param transform3d the 3D transform from the robot to the camera
+     */
+    public void setRobotToCamera(Transform3d transform3d);
+
+    /**
      * Returns the name of the camera
      *
      * @return the name
@@ -138,9 +145,9 @@ public interface Vision {
   public List<CameraInputsAutoLogged> getCameraInputs();
 
   /**
-   * Returns the AprilTag field layout used by the subsystem
+   * Returns the field used by the subsystem
    *
-   * @return the AprilTag field layout
+   * @return the field 
    */
-  public AprilTagFieldLayout getFieldLayout();
+  public Field getField();
 }

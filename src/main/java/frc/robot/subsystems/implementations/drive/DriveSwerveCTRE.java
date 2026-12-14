@@ -19,7 +19,7 @@ import org.wpilib.driverstation.RobotState;
 import org.wpilib.driverstation.Alliance;
 import org.wpilib.driverstation.MatchType;
 import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.smartdashboard.SmartDashboard;
+import org.wpilib.tunable.Tunables;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.sysid.SysIdRoutine.Direction;
 import frc.robot.config.game.rebuilt2026.tunerConstants.TunerConstants;
@@ -60,7 +60,7 @@ public class DriveSwerveCTRE extends DriveBase {
   // The field and robot centric swerve request
   private final SwerveRequest.FieldCentric driveFieldCentric;
   private final SwerveRequest.RobotCentric driveRobotCentric;
-  private final SwerveRequest.ApplyRobotSpeeds pathApplyRobotSpeeds; // the speeds for pathplanner
+  private final SwerveRequest.ApplyRobotVelocity pathApplyRobotVelocity;
 
   DriveIO io = new DriveIO();
   private final DriveIOInputsAutoLogged inputs = new DriveIOInputsAutoLogged();
@@ -97,7 +97,7 @@ public class DriveSwerveCTRE extends DriveBase {
             .withDriveRequestType(
                 DriveRequestType.OpenLoopVoltage); // Use open-loop control for drive motors
 
-    pathApplyRobotSpeeds = new SwerveRequest.ApplyRobotSpeeds();
+    pathApplyRobotVelocity = new SwerveRequest.ApplyRobotVelocity();
 
     // SETUP PATHPLANNER
     RobotConfig config = null;
@@ -114,11 +114,11 @@ public class DriveSwerveCTRE extends DriveBase {
           this::getPose, // Robot pose supplier
           this::resetOdometry, // Method to reset odometry (will be called if your auto has a
           // starting pose)
-          () -> drivetrain.getState().Speeds, // ChassisVelocities supplier. MUST BE ROBOT RELATIVE
-          (speeds, feedforwards) -> {
+          () -> drivetrain.getState().Velocity, // ChassisVelocities supplier. MUST BE ROBOT RELATIVE
+          (velocity, feedforwards) -> {
             drivetrain.setControl(
-                pathApplyRobotSpeeds
-                    .withSpeeds(ChassisVelocities.discretize(speeds, 0.020))
+                pathApplyRobotVelocity
+                    .withVelocity(velocity.discretize(0.020))
                     .withWheelForceFeedforwardsX(feedforwards.robotRelativeForcesXNewtons())
                     .withWheelForceFeedforwardsY(feedforwards.robotRelativeForcesYNewtons()));
           }, // Method that will drive the robot given ROBOT RELATIVE ChassisVelocities. Also optionally
@@ -143,14 +143,14 @@ public class DriveSwerveCTRE extends DriveBase {
           this // Reference to this subsystem to set requirements
           );
     }
-    SmartDashboard.putData(
-        getName() + "/Sysid/Dyanmic Forward", drivetrain.sysIdDynamic(Direction.kForward));
-    SmartDashboard.putData(
-        getName() + "/Sysid/Dyanmic Reverse", drivetrain.sysIdDynamic(Direction.kReverse));
-    SmartDashboard.putData(
-        getName() + "/Sysid/Quasistatic Forward", drivetrain.sysIdQuasistatic(Direction.kForward));
-    SmartDashboard.putData(
-        getName() + "/Sysid/Quasistatic Reverse", drivetrain.sysIdQuasistatic(Direction.kReverse));
+    Tunables.publish(
+        getName() + "/Sysid/Dyanmic Forward", drivetrain.sysIdDynamic(Direction.FORWARD));
+    Tunables.publish(
+        getName() + "/Sysid/Dyanmic Reverse", drivetrain.sysIdDynamic(Direction.REVERSE));
+    Tunables.publish(
+        getName() + "/Sysid/Quasistatic Forward", drivetrain.sysIdQuasistatic(Direction.FORWARD));
+    Tunables.publish(
+        getName() + "/Sysid/Quasistatic Reverse", drivetrain.sysIdQuasistatic(Direction.REVERSE));
   }
 
   @Override
