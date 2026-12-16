@@ -38,6 +38,7 @@ import frc.robot.subsystems.controls.combination.DriverControls;
 import frc.robot.subsystems.controls.combination.DriverControls.DefenseControlsSettings;
 import frc.robot.subsystems.controls.combination.DriverControls.DriverControlsSettings;
 import frc.robot.subsystems.controls.drive.DriveControls;
+import frc.robot.subsystems.controls.flywheel.FlywheelControls;
 import frc.robot.subsystems.implementations.drive.DriveBase;
 import frc.robot.subsystems.implementations.drive.DriveSwerveCTRE;
 import frc.robot.subsystems.implementations.drive.DriveSwerveCTRE.DriveSettings;
@@ -61,9 +62,11 @@ public class RobotConfig {
   public DriveBase drive;
   public Selectable<Command> autoChooser;
 
-
   public Properties properties;
-  // TODO: Add VisionSubsystem Declaration
+  public FlywheelMotorSubsystem flywheel;
+//   public SimpleMotorSubsystem simple;
+  public ArmMotorSubsystem arm;
+  public ElevatorMotorSubsystem elevator;
 
   // Controls
   public CommandXboxController mainController = new CommandXboxController(0);
@@ -117,12 +120,18 @@ public class RobotConfig {
                 });
       }
     }
+
+    flywheel = createFlywheel(robotProperties, "myFlywheel");
+    elevator = createElevator(robotProperties, "myElevator");
+    arm = createArm(robotProperties, "myArm");
+    // simple = createSimpleMotor(robotProperties, "mySimple");
   }
 
   public void configureBindings() {
     DriverControlsSettings driverSettings =
         DriverControlsSettings.getDriverControlsSettings(properties);
     DriveControls.setupController(drive, mainController);
+    FlywheelControls.setupController(flywheel, mainController);
 
 
     if (Boolean.parseBoolean(properties.getProperty("robot.isDefenseBot", "false"))) {

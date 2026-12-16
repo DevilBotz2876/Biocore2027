@@ -23,7 +23,7 @@ public class ArmMotorSubsystem extends MotorSubsystem implements Arm {
   private final Mechanism2d mech2d;
   private final MechanismLigament2d armSegment;
 
-  private TrapezoidProfile.Constraints motionProfileConstraintsDegrees = new Constraints(0, 0);
+  private TrapezoidProfile.Constraints motionProfileConstraintsDegrees = new Constraints(0.1, 0.1);
 
   public ArmMotorSubsystem(MotorIO io, String name, ArmSettings settings) {
     super(io, "Arm[" + name + "]");

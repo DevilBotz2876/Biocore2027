@@ -1,0 +1,8 @@
+[
+  {
+    "name": "\/Preferences\/Robot Name",
+    "type": "string",
+    "value": "SIM",
+    "properties": {"persistent": true}
+  }
+]

@@ -22,7 +22,7 @@ public class ElevatorMotorSubsystem extends MotorSubsystem implements Elevator {
   private final Mechanism2d mech2d;
   private final MechanismLigament2d elevatorSegment;
 
-  private TrapezoidProfile.Constraints motionProfileConstraintsMeters = new Constraints(0, 0);
+  private TrapezoidProfile.Constraints motionProfileConstraintsMeters = new Constraints(0.1, 0.1);
 
   public ElevatorMotorSubsystem(MotorIO io, String name, ElevatorSettings settings) {
     super(io, "Elevator[" + name + "]");
