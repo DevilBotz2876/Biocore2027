@@ -1,14 +1,14 @@
 package frc.robot.commands.common.drive;
 
-import org.wpilib.math.controller.PIDController;
-import org.wpilib.math.kinematics.ChassisVelocities;
-import org.wpilib.system.Timer;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.Subsystem;
 import frc.robot.Constants;
 import frc.robot.subsystems.implementations.drive.DriveBase;
 import frc.robot.subsystems.interfaces.Drive;
 import java.util.function.DoubleSupplier;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.Subsystem;
+import org.wpilib.math.controller.PIDController;
+import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.system.Timer;
 
 public class DriveToYaw extends Command {
   Drive drive;
@@ -40,7 +40,8 @@ public class DriveToYaw extends Command {
   @Override
   public void execute() {
     double rotate = turnPID.calculate(drive.getAngle());
-    ChassisVelocities speeds = new ChassisVelocities(0, 0, rotate * (drive.getMaxAngularSpeed() / 8));
+    ChassisVelocities speeds =
+        new ChassisVelocities(0, 0, rotate * (drive.getMaxAngularSpeed() / 8));
     drive.runVelocity(speeds);
     targetYaw = this.yawDegrees.getAsDouble();
     double yawLeft = targetYaw - drive.getAngle();

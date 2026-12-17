@@ -1,11 +1,11 @@
 package frc.robot.subsystems.implementations.motor;
 
-import org.wpilib.math.trajectory.TrapezoidProfile;
-import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
-import org.wpilib.math.trajectory.TrapezoidProfile.State;
 import frc.robot.io.interfaces.MotorIO;
 import frc.robot.subsystems.interfaces.SimpleMotor;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.math.trajectory.TrapezoidProfile;
+import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
+import org.wpilib.math.trajectory.TrapezoidProfile.State;
 
 public class SimpleMotorSubsystem extends MotorSubsystem implements SimpleMotor {
   private final SimpleMotorSettings settings;
@@ -85,17 +85,21 @@ public class SimpleMotorSubsystem extends MotorSubsystem implements SimpleMotor 
   // public void initSendable(SendableBuilder builder) {
   //   super.initSendable(builder);
   //   builder.addDoubleProperty(
-  //       "motionProfile/maxVelocity (radians per sec)", this::getMaxVelocity, this::setMaxVelocity);
+  //       "motionProfile/maxVelocity (radians per sec)", this::getMaxVelocity,
+  // this::setMaxVelocity);
   //   builder.addDoubleProperty(
   //       "motionProfile/maxAcceleration (radians per sec^2)",
   //       this::getMaxAcceleration,
   //       this::setMaxAcceleration);
   //   builder.addDoubleProperty(
-  //       "feedforward/Ks", () -> null == settings ? 0 : settings.feedforward.getKs(), this::setFFKs);
+  //       "feedforward/Ks", () -> null == settings ? 0 : settings.feedforward.getKs(),
+  // this::setFFKs);
   //   builder.addDoubleProperty(
-  //       "feedforward/Kv", () -> null == settings ? 0 : settings.feedforward.getKv(), this::setFFKv);
+  //       "feedforward/Kv", () -> null == settings ? 0 : settings.feedforward.getKv(),
+  // this::setFFKv);
   //   builder.addDoubleProperty(
-  //       "feedforward/Ka", () -> null == settings ? 0 : settings.feedforward.getKa(), this::setFFKa);
+  //       "feedforward/Ka", () -> null == settings ? 0 : settings.feedforward.getKa(),
+  // this::setFFKa);
   // }
 
   private double getMaxVelocity() {

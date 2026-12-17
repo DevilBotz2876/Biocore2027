@@ -8,20 +8,6 @@ import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.config.PIDConstants;
 import com.pathplanner.lib.config.RobotConfig;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
-import org.wpilib.math.linalg.Matrix;
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.math.kinematics.ChassisVelocities;
-import org.wpilib.math.numbers.N1;
-import org.wpilib.math.numbers.N3;
-import org.wpilib.math.util.Units;
-import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.tunable.Tunables;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.sysid.SysIdRoutine.Direction;
 import frc.robot.config.game.rebuilt2026.tunerConstants.TunerConstants;
 import frc.robot.io.interfaces.DriveIO;
 import frc.robot.io.interfaces.DriveIOInputsAutoLogged;
@@ -29,6 +15,17 @@ import frc.robot.io.interfaces.ModuleIOInputsAutoLogged;
 import frc.robot.subsystems.implementations.drive.generated.CommandSwerveDrivetrain;
 import java.util.Properties;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.sysid.SysIdRoutine.Direction;
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.MatchState;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.math.linalg.Matrix;
+import org.wpilib.math.numbers.N1;
+import org.wpilib.math.numbers.N3;
+import org.wpilib.math.util.Units;
+import org.wpilib.tunable.Tunables;
 
 // A wrapper of the DriveBase around the generated CommandSwerveDrivetrain subsystem from the CTRE
 // Phoenix Generated Project
@@ -114,14 +111,16 @@ public class DriveSwerveCTRE extends DriveBase {
           this::getPose, // Robot pose supplier
           this::resetOdometry, // Method to reset odometry (will be called if your auto has a
           // starting pose)
-          () -> drivetrain.getState().Velocity, // ChassisVelocities supplier. MUST BE ROBOT RELATIVE
+          () ->
+              drivetrain.getState().Velocity, // ChassisVelocities supplier. MUST BE ROBOT RELATIVE
           (velocity, feedforwards) -> {
             drivetrain.setControl(
                 pathApplyRobotVelocity
                     .withVelocity(velocity.discretize(0.020))
                     .withWheelForceFeedforwardsX(feedforwards.robotRelativeForcesXNewtons())
                     .withWheelForceFeedforwardsY(feedforwards.robotRelativeForcesYNewtons()));
-          }, // Method that will drive the robot given ROBOT RELATIVE ChassisVelocities. Also optionally
+          }, // Method that will drive the robot given ROBOT RELATIVE ChassisVelocities. Also
+          // optionally
           // outputs individual module feedforwards
           new PPHolonomicDriveController( // PPHolonomicController is the built in path following
               // controller for holonomic drive trains

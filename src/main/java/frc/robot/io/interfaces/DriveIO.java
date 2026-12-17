@@ -5,11 +5,11 @@ import com.ctre.phoenix6.hardware.Pigeon2;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.swerve.SwerveModule;
 import com.pathplanner.lib.util.FlippingUtil;
+import frc.robot.subsystems.implementations.drive.generated.CommandSwerveDrivetrain;
+import org.littletonrobotics.junction.AutoLog;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Translation3d;
 import org.wpilib.math.util.Units;
-import frc.robot.subsystems.implementations.drive.generated.CommandSwerveDrivetrain;
-import org.littletonrobotics.junction.AutoLog;
 
 public class DriveIO {
   @AutoLog

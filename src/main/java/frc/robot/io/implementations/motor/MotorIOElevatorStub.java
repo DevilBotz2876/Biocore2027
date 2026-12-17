@@ -1,7 +1,7 @@
 package frc.robot.io.implementations.motor;
 
-import org.wpilib.simulation.ElevatorSim;
 import frc.robot.subsystems.interfaces.Elevator.ElevatorSettings;
+import org.wpilib.simulation.ElevatorSim;
 
 /**
  * A "Stub" implementation of a MotorIO that can be used for initial software bring-up/testing in
@@ -44,8 +44,7 @@ public class MotorIOElevatorStub extends MotorIOBase {
 
     inputs.appliedVolts = appliedVolts;
     inputs.currentAmps = elevatorSim.getCurrentDraw();
-    inputs.velocityRadPerSec =
-        elevatorSim.getVelocity() / settings.motor.drumRadiusMeters;
+    inputs.velocityRadPerSec = elevatorSim.getVelocity() / settings.motor.drumRadiusMeters;
     inputs.positionRad = elevatorSim.getPosition() / settings.motor.drumRadiusMeters;
 
     // Simulate limit switch behavior

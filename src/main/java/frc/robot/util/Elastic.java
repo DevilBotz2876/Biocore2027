@@ -24,8 +24,7 @@ public final class Elastic {
   private static final StringPublisher selectedTabPublisher =
       selectedTabTopic.publish(PubSubOption.KEEP_DUPLICATES);
   private static final Jsonb jsonb = Jsonb.builder().build();
-  private static final JsonType<Notification> notificationJsonType =
-      jsonb.type(Notification.class);
+  private static final JsonType<Notification> notificationJsonType = jsonb.type(Notification.class);
 
   /**
    * Represents the possible levels of notifications for the Elastic dashboard. These levels are

@@ -1,5 +1,8 @@
 package frc.robot.subsystems.implementations.motor;
 
+import frc.robot.io.interfaces.MotorIO;
+import frc.robot.subsystems.interfaces.Elevator;
+import org.littletonrobotics.junction.Logger;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.math.trajectory.TrapezoidProfile.State;
@@ -9,9 +12,6 @@ import org.wpilib.smartdashboard.MechanismRoot2d;
 import org.wpilib.telemetry.Telemetry;
 import org.wpilib.util.Color;
 import org.wpilib.util.Color8Bit;
-import frc.robot.io.interfaces.MotorIO;
-import frc.robot.subsystems.interfaces.Elevator;
-import org.littletonrobotics.junction.Logger;
 
 public class ElevatorMotorSubsystem extends MotorSubsystem implements Elevator {
   private final ElevatorSettings settings;
@@ -134,19 +134,24 @@ public class ElevatorMotorSubsystem extends MotorSubsystem implements Elevator {
   // public void initSendable(SendableBuilder builder) {
   //   super.initSendable(builder);
   //   builder.addDoubleProperty(
-  //       "motionProfile/maxVelocity (meters per sec)", this::getMaxVelocity, this::setMaxVelocity);
+  //       "motionProfile/maxVelocity (meters per sec)", this::getMaxVelocity,
+  // this::setMaxVelocity);
   //   builder.addDoubleProperty(
   //       "motionProfile/maxAcceleration (meters per sec^2)",
   //       this::getMaxAcceleration,
   //       this::setMaxAcceleration);
   //   builder.addDoubleProperty(
-  //       "feedforward/Ks", () -> null == settings ? 0 : settings.feedforward.getKs(), this::setFFKs);
+  //       "feedforward/Ks", () -> null == settings ? 0 : settings.feedforward.getKs(),
+  // this::setFFKs);
   //   builder.addDoubleProperty(
-  //       "feedforward/Kg", () -> null == settings ? 0 : settings.feedforward.getKg(), this::setFFKg);
+  //       "feedforward/Kg", () -> null == settings ? 0 : settings.feedforward.getKg(),
+  // this::setFFKg);
   //   builder.addDoubleProperty(
-  //       "feedforward/Kv", () -> null == settings ? 0 : settings.feedforward.getKv(), this::setFFKv);
+  //       "feedforward/Kv", () -> null == settings ? 0 : settings.feedforward.getKv(),
+  // this::setFFKv);
   //   builder.addDoubleProperty(
-  //       "feedforward/Ka", () -> null == settings ? 0 : settings.feedforward.getKa(), this::setFFKa);
+  //       "feedforward/Ka", () -> null == settings ? 0 : settings.feedforward.getKa(),
+  // this::setFFKa);
   // }
 
   private double getMaxVelocity() {

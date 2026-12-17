@@ -1,10 +1,8 @@
 package frc.robot.io.implementations.motor;
 
-import org.wpilib.math.numbers.N1;
-import org.wpilib.math.system.LinearSystem;
+import frc.robot.subsystems.interfaces.Flywheel.FlywheelSettings;
 import org.wpilib.math.system.Models;
 import org.wpilib.simulation.FlywheelSim;
-import frc.robot.subsystems.interfaces.Flywheel.FlywheelSettings;
 
 /**
  * A "Stub" implementation of a MotorIO that can be used for initial software bring-up/testing in
@@ -20,7 +18,9 @@ public class MotorIOFlywheelStub extends MotorIOBase {
     flywheelSim =
         new FlywheelSim(
             Models.flywheelFromPhysicalConstants(
-          flywheelSettings.motor, motorSettings.motor.gearing, flywheelSettings.moiKgMetersSquared),
+                flywheelSettings.motor,
+                motorSettings.motor.gearing,
+                flywheelSettings.moiKgMetersSquared),
             flywheelSettings.motor);
   }
 

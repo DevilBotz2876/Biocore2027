@@ -6,22 +6,19 @@ package frc.robot;
 
 import com.pathplanner.lib.commands.FollowPathCommand;
 import com.pathplanner.lib.commands.PathfindingCommand;
+import frc.robot.util.DevilBotState;
+import frc.robot.util.DevilBotState.State;
+import org.littletonrobotics.junction.LoggedRobot;
+import org.littletonrobotics.junction.Logger;
+import org.littletonrobotics.junction.networktables.NT4Publisher;
+import org.littletonrobotics.junction.wpilog.WPILOGWriter;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.CommandScheduler;
+import org.wpilib.command2.InstantCommand;
 import org.wpilib.net.WebServer;
 import org.wpilib.system.Filesystem;
 import org.wpilib.telemetry.Telemetry;
 import org.wpilib.tunable.Tunables;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.CommandScheduler;
-import org.wpilib.command2.InstantCommand;
-import frc.robot.util.DevilBotState;
-import frc.robot.util.DevilBotState.State;
-
-import org.littletonrobotics.junction.LogFileUtil;
-import org.littletonrobotics.junction.LoggedRobot;
-import org.littletonrobotics.junction.Logger;
-import org.littletonrobotics.junction.networktables.NT4Publisher;
-import org.littletonrobotics.junction.wpilog.WPILOGReader;
-import org.littletonrobotics.junction.wpilog.WPILOGWriter;
 
 public class Robot extends LoggedRobot {
   private Command m_autonomousCommand;
@@ -49,25 +46,27 @@ public class Robot extends LoggedRobot {
     }
 
     /* Initialize AdvantageKit Logging */
-        
+
     if (isReal()) {
-        Logger.addDataReceiver(new WPILOGWriter()); // Log to a USB stick ("/U/logs")
-        Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
+      Logger.addDataReceiver(new WPILOGWriter()); // Log to a USB stick ("/U/logs")
+      Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
     } else {
-        setUseTiming(false);
-        Logger.addDataReceiver(new WPILOGWriter("./"));
-        Logger.addDataReceiver(new NT4Publisher());
-        // setUseTiming(false); // Run as fast as possible
-        // String logPath = LogFileUtil.findReplayLog(); // Pull the replay log from AdvantageScope (or prompt the user)
-        // Logger.setReplaySource(new WPILOGReader(logPath)); // Read replay log
-        // Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim"))); // Save outputs to a new log
+      setUseTiming(false);
+      Logger.addDataReceiver(new WPILOGWriter("./"));
+      Logger.addDataReceiver(new NT4Publisher());
+      // setUseTiming(false); // Run as fast as possible
+      // String logPath = LogFileUtil.findReplayLog(); // Pull the replay log from AdvantageScope
+      // (or prompt the user)
+      // Logger.setReplaySource(new WPILOGReader(logPath)); // Read replay log
+      // Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim"))); //
+      // Save outputs to a new log
     }
 
-    Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may be added.
+    Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may
+    // be added.
     // END: Setup AdvantageKit
     m_robotContainer = new RobotContainer();
 
-    
     // Warms up pathplanner commands so that first path does not have large delay
 
     CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand());
@@ -101,7 +100,8 @@ public class Robot extends LoggedRobot {
     m_autonomousCommand = m_robotContainer.getAutonomousCommand();
     Tunables.publish(
         "Auto/Run Auto Command",
-        new InstantCommand(() -> CommandScheduler.getInstance().schedule(m_robotContainer.getAutonomousCommand())));
+        new InstantCommand(() ->
+            CommandScheduler.getInstance().schedule(m_robotContainer.getAutonomousCommand())));
 
     if (m_autonomousCommand != null) {
       CommandScheduler.getInstance().schedule(m_autonomousCommand);

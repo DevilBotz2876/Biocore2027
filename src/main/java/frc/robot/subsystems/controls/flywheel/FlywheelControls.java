@@ -1,16 +1,13 @@
 package frc.robot.subsystems.controls.flywheel;
 
-import org.wpilib.command2.Command;
-import org.wpilib.command2.SubsystemBase;
-import org.wpilib.command2.button.CommandXboxController;
-import org.wpilib.telemetry.Telemetry;
-import org.wpilib.tunable.Tunables;
-
-import frc.robot.commands.common.flywheel.FlywheelCommand;
 import frc.robot.commands.common.motor.MotorBringUpCommand;
 import frc.robot.commands.common.motor.MotorPitCommand;
 import frc.robot.subsystems.interfaces.Flywheel;
 import frc.robot.subsystems.interfaces.Motor;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.command2.button.CommandXboxController;
+import org.wpilib.tunable.Tunables;
 
 public class FlywheelControls {
   // Right Bumper = Increase Rotation CW
@@ -20,8 +17,8 @@ public class FlywheelControls {
     motorSubsystem.setDefaultCommand(
         new MotorBringUpCommand(
             (Motor) motor,
-        // new FlywheelCommand(
-        //     motor,
+            // new FlywheelCommand(
+            //     motor,
             () -> {
               if (controller.rightBumper().getAsBoolean()) {
                 return 1.0;

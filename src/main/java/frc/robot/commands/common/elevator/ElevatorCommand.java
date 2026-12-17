@@ -1,10 +1,9 @@
 package frc.robot.commands.common.elevator;
 
-import org.wpilib.math.util.MathUtil;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.Subsystem;
 import frc.robot.subsystems.interfaces.Elevator;
 import java.util.function.DoubleSupplier;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.Subsystem;
 
 public class ElevatorCommand extends Command {
   Elevator elevator;

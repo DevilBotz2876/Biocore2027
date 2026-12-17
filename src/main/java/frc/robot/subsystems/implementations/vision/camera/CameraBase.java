@@ -1,10 +1,10 @@
 package frc.robot.subsystems.implementations.vision.camera;
 
+import frc.robot.subsystems.interfaces.Vision.Camera;
+import java.util.Properties;
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.math.geometry.Translation3d;
-import frc.robot.subsystems.interfaces.Vision.Camera;
-import java.util.Properties;
 
 public class CameraBase implements Camera {
   public static CameraBase createCameraBase(Properties properties, String name) {

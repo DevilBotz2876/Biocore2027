@@ -1,18 +1,16 @@
 package frc.robot.subsystems.controls.elevator;
 
-import org.wpilib.telemetry.Telemetry;
-import org.wpilib.tunable.TunableDouble;
-import org.wpilib.tunable.Tunables;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.SubsystemBase;
-import org.wpilib.command2.button.CommandXboxController;
-import frc.robot.commands.common.elevator.ElevatorCommand;
 import frc.robot.commands.common.elevator.ElevatorToPosition;
 import frc.robot.commands.common.motor.MotorAutoResetEncoderCommand;
 import frc.robot.commands.common.motor.MotorAutoResetEncoderCommand.MotorAutoResetEncoderSettings;
 import frc.robot.commands.common.motor.MotorBringUpCommand;
 import frc.robot.subsystems.interfaces.Elevator;
 import frc.robot.subsystems.interfaces.Motor;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.command2.button.CommandXboxController;
+import org.wpilib.tunable.TunableDouble;
+import org.wpilib.tunable.Tunables;
 
 public class ElevatorControls {
   public static class Constants {
@@ -27,9 +25,9 @@ public class ElevatorControls {
     subsystem.setDefaultCommand(
         // Override controller if new setupController. need to be fixed
         new MotorBringUpCommand(
-        (Motor) elevator,
-        // new ElevatorCommand(
-        //     elevator,
+            (Motor) elevator,
+            // new ElevatorCommand(
+            //     elevator,
             () -> {
               if (controller.dpadRight().getAsBoolean()) {
                 return 1;
@@ -64,13 +62,11 @@ public class ElevatorControls {
         subsystem.getName() + "/Commands/Elevator To 1.4m\"",
         new ElevatorToPosition(elevator, () -> 1.4));
 
-    TunableDouble target = Tunables.addDouble(
-        subsystem.getName() + "/Commands/Move To Position/Target", elevator.getCurrentHeight());
+    TunableDouble target =
+        Tunables.addDouble(
+            subsystem.getName() + "/Commands/Move To Position/Target", elevator.getCurrentHeight());
     Tunables.publish(
         subsystem.getName() + "/Commands/Move To Position/Move",
-        new ElevatorToPosition(
-            elevator,
-            () -> target.get()
-            ));
+        new ElevatorToPosition(elevator, () -> target.get()));
   }
 }

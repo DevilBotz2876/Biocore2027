@@ -1,8 +1,8 @@
 package frc.robot.io.implementations.motor;
 
+import frc.robot.subsystems.interfaces.Arm.ArmSettings;
 import org.wpilib.math.util.Units;
 import org.wpilib.simulation.SingleJointedArmSim;
-import frc.robot.subsystems.interfaces.Arm.ArmSettings;
 
 /**
  * A "Stub" implementation of a MotorIO that can be used for initial software bring-up/testing in

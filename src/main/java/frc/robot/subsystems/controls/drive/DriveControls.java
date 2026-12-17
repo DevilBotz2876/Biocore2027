@@ -1,12 +1,12 @@
 package frc.robot.subsystems.controls.drive;
 
-import org.wpilib.math.util.MathUtil;
-import org.wpilib.tunable.Tunables;
+import frc.robot.commands.common.drive.DriveCommand;
+import frc.robot.subsystems.interfaces.Drive;
 import org.wpilib.command2.InstantCommand;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.command2.button.CommandXboxController;
-import frc.robot.commands.common.drive.DriveCommand;
-import frc.robot.subsystems.interfaces.Drive;
+import org.wpilib.math.util.MathUtil;
+import org.wpilib.tunable.Tunables;
 
 public class DriveControls {
   public static void setupController(Drive drive, CommandXboxController controller) {
@@ -36,10 +36,9 @@ public class DriveControls {
     controller
         .menu()
         .onTrue(
-            new InstantCommand(
-                () ->
-                    drive.setFieldOrientedDrive(
-                        !drive.isFieldOrientedDrive()))); // Toggle Drive Orientation
+            new InstantCommand(() ->
+                drive.setFieldOrientedDrive(
+                    !drive.isFieldOrientedDrive()))); // Toggle Drive Orientation
 
     // Reset Field Centric Heading
     Tunables.publish(

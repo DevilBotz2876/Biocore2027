@@ -1,11 +1,10 @@
 package frc.robot.commands.common.flywheel;
 
-import org.wpilib.math.util.MathUtil;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.Subsystem;
 import frc.robot.subsystems.interfaces.Flywheel;
 import frc.robot.subsystems.interfaces.Motor;
 import java.util.function.DoubleSupplier;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.Subsystem;
 
 public class FlywheelCommand extends Command {
   Flywheel flywheel;

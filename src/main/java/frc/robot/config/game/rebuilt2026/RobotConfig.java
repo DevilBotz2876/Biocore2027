@@ -1,26 +1,6 @@
 package frc.robot.config.game.rebuilt2026;
 
-import java.util.Optional;
-import java.util.Properties;
-
-import org.wpilib.command2.Command;
-import org.wpilib.command2.button.CommandXboxController;
-import org.wpilib.fields.Field;
-import org.wpilib.fields.Fields;
-import org.wpilib.math.controller.ArmFeedforward;
-import org.wpilib.math.controller.ElevatorFeedforward;
-import org.wpilib.math.controller.PIDController;
-import org.wpilib.math.controller.SimpleMotorFeedforward;
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.math.geometry.Translation2d;
-import org.wpilib.math.system.DCMotor;
-import org.wpilib.telemetry.Telemetry;
-import org.wpilib.tunable.Selectable;
-import org.wpilib.util.Color8Bit;
-
 import com.pathplanner.lib.auto.AutoBuilder;
-
 import frc.robot.Robot;
 import frc.robot.config.game.rebuilt2026.tunerConstants.TunerConstants;
 import frc.robot.io.implementations.motor.MotorIOArmStub;
@@ -57,6 +37,23 @@ import frc.robot.subsystems.interfaces.Flywheel.FlywheelSettings;
 import frc.robot.subsystems.interfaces.SimpleMotor.SimpleMotorSettings;
 import frc.robot.subsystems.interfaces.Vision.VisionSettings;
 import frc.robot.util.Elastic;
+import java.util.Optional;
+import java.util.Properties;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.button.CommandXboxController;
+import org.wpilib.fields.Field;
+import org.wpilib.fields.Fields;
+import org.wpilib.math.controller.ArmFeedforward;
+import org.wpilib.math.controller.ElevatorFeedforward;
+import org.wpilib.math.controller.PIDController;
+import org.wpilib.math.controller.SimpleMotorFeedforward;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Translation2d;
+import org.wpilib.math.system.DCMotor;
+import org.wpilib.telemetry.Telemetry;
+import org.wpilib.tunable.Selectable;
+import org.wpilib.util.Color8Bit;
 
 /* Put all constants here with reasonable defaults */
 public class RobotConfig {
@@ -65,7 +62,7 @@ public class RobotConfig {
 
   public Properties properties;
   public FlywheelMotorSubsystem flywheel;
-//   public SimpleMotorSubsystem simple;
+  //   public SimpleMotorSubsystem simple;
   public ArmMotorSubsystem arm;
   public ElevatorMotorSubsystem elevator;
 
@@ -83,8 +80,8 @@ public class RobotConfig {
       } else {
         drive = new DriveBase("Stub");
         Elastic.sendNotification(
-          new Elastic.Notification()
-              .withDescription("USING DRIVE BASE. UNABLE TO RUN AUTO ROUTINES"));
+            new Elastic.Notification()
+                .withDescription("USING DRIVE BASE. UNABLE TO RUN AUTO ROUTINES"));
       }
     } else {
       drive = new DriveBase("Stub");
@@ -105,20 +102,15 @@ public class RobotConfig {
             DriverControlsSettings.getDriverControlsSettings(robotProperties);
         AutoRoutineSettings autoRoutineSettings =
             AutoRoutineSettings.getAutoRoutineSettings(robotProperties);
-        AutoControls.registerNamedCommands(
-            autoRoutineSettings,
-            driverSettings);
+        AutoControls.registerNamedCommands(autoRoutineSettings, driverSettings);
         this.autoChooser =
-            AutoBuilder.buildAutoChooserWithOptionsModifier(
-                (stream) -> {
-                  stream =
-                      stream.filter(
-                          auto ->
-                              auto.getName()
-                                  .startsWith(
-                                      properties.getProperty("robot.name").toLowerCase() + "-"));
-                  return stream;
-                });
+            AutoBuilder.buildAutoChooserWithOptionsModifier(stream -> {
+              stream =
+                  stream.filter(auto ->
+                      auto.getName()
+                          .startsWith(properties.getProperty("robot.name").toLowerCase() + "-"));
+              return stream;
+            });
       }
     }
 
@@ -135,19 +127,14 @@ public class RobotConfig {
     FlywheelControls.setupController(flywheel, mainController);
     ElevatorControls.setupController(elevator, mainController);
 
-
     if (Boolean.parseBoolean(properties.getProperty("robot.isDefenseBot", "false"))) {
       DriverControls.setupDefenseController(
           drive, mainController, DefenseControlsSettings.getDefenseControlsSettings(properties));
     } else {
-      DriverControls.setupMainController(
-          mainController,
-          driverSettings);
+      DriverControls.setupMainController(mainController, driverSettings);
     }
 
-    DriverControls.setupAssistController(
-        assistController,
-        driverSettings);
+    DriverControls.setupAssistController(assistController, driverSettings);
 
     // DriverControls.setupPitControls();
 
@@ -158,7 +145,7 @@ public class RobotConfig {
     // DriverControls.setupArmSmartDashboardControl(intakeArm);
 
     if (null != this.autoChooser) {
-        Telemetry.log("Autonomous", this.autoChooser);
+      Telemetry.log("Autonomous", this.autoChooser);
     }
   }
 
@@ -446,19 +433,17 @@ public class RobotConfig {
   private VisionSubsystem createVisionSubsystem(Properties robotProperties) {
     VisionSettings settings = VisionSettings.getSettings(robotProperties);
     VisionSubsystem vision;
-    
+
     if (Boolean.parseBoolean(robotProperties.getProperty("vision.addDrivetrain"))) {
       vision =
           new VisionSubsystem(
-              Field.loadField(
-                  Fields.valueOf(robotProperties.getProperty("vision.fieldlayout"))),
+              Field.loadField(Fields.valueOf(robotProperties.getProperty("vision.fieldlayout"))),
               Optional.of(drive::addVisionMeasurement),
               settings);
     } else {
       vision =
           new VisionSubsystem(
-              Field.loadField(
-                  Fields.valueOf(robotProperties.getProperty("vision.fieldlayout"))),
+              Field.loadField(Fields.valueOf(robotProperties.getProperty("vision.fieldlayout"))),
               Optional.empty(),
               settings);
     }
@@ -470,8 +455,7 @@ public class RobotConfig {
       switch (robotProperties.getProperty(cameraName + ".cameraType")) {
         case "photon":
           vision.addCamera(
-              CameraPhoton.createCameraPhoton(
-                  robotProperties, cameraName, vision.getField()));
+              CameraPhoton.createCameraPhoton(robotProperties, cameraName, vision.getField()));
           break;
         case "photonSim":
           vision.addCamera(

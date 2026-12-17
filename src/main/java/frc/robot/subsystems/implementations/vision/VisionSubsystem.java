@@ -1,14 +1,5 @@
 package frc.robot.subsystems.implementations.vision;
 
-import org.wpilib.math.linalg.VecBuilder;
-import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.RobotState;
-import org.wpilib.fields.Field;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.system.Timer;
-import org.wpilib.command2.SubsystemBase;
 import frc.robot.subsystems.interfaces.CameraInputsAutoLogged;
 import frc.robot.subsystems.interfaces.Vision;
 import frc.robot.subsystems.interfaces.Vision.Camera.VisionPoseMeasurement;
@@ -21,6 +12,11 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.driverstation.RobotState;
+import org.wpilib.fields.Field;
+import org.wpilib.math.linalg.VecBuilder;
+import org.wpilib.system.Timer;
 
 public class VisionSubsystem extends SubsystemBase implements Vision {
   public class MatchingMeasurementInfo {

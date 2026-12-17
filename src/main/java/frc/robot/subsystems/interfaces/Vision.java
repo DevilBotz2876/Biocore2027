@@ -1,14 +1,14 @@
 package frc.robot.subsystems.interfaces;
 
-import org.wpilib.math.linalg.Matrix;
-import org.wpilib.fields.Field;
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.math.geometry.Transform3d;
-import org.wpilib.math.numbers.N1;
-import org.wpilib.math.numbers.N3;
 import java.util.List;
 import java.util.Properties;
 import org.littletonrobotics.junction.AutoLog;
+import org.wpilib.fields.Field;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Transform3d;
+import org.wpilib.math.linalg.Matrix;
+import org.wpilib.math.numbers.N1;
+import org.wpilib.math.numbers.N3;
 
 public interface Vision {
   public static class VisionSettings {
@@ -147,7 +147,7 @@ public interface Vision {
   /**
    * Returns the field used by the subsystem
    *
-   * @return the field 
+   * @return the field
    */
   public Field getField();
 }

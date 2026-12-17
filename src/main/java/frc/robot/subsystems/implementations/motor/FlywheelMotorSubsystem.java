@@ -1,16 +1,15 @@
 package frc.robot.subsystems.implementations.motor;
 
-import org.wpilib.math.util.Units;
-import org.wpilib.smartdashboard.Mechanism2d;
-import org.wpilib.smartdashboard.MechanismLigament2d;
-import org.wpilib.smartdashboard.MechanismRoot2d;
-import org.wpilib.telemetry.Telemetry;
-
 import frc.robot.io.interfaces.MotorIO;
 import frc.robot.subsystems.interfaces.Flywheel;
 import java.util.ArrayList;
 import java.util.List;
 import org.littletonrobotics.junction.Logger;
+import org.wpilib.math.util.Units;
+import org.wpilib.smartdashboard.Mechanism2d;
+import org.wpilib.smartdashboard.MechanismLigament2d;
+import org.wpilib.smartdashboard.MechanismRoot2d;
+import org.wpilib.telemetry.Telemetry;
 
 public class FlywheelMotorSubsystem extends MotorSubsystem implements Flywheel {
   private final FlywheelSettings settings;
@@ -100,11 +99,14 @@ public class FlywheelMotorSubsystem extends MotorSubsystem implements Flywheel {
   // public void initSendable(SendableBuilder builder) {
   //   super.initSendable(builder);
   //   builder.addDoubleProperty(
-  //       "feedforward/Ks", () -> null == settings ? 0 : settings.feedforward.getKs(), this::setFFKs);
+  //       "feedforward/Ks", () -> null == settings ? 0 : settings.feedforward.getKs(),
+  // this::setFFKs);
   //   builder.addDoubleProperty(
-  //       "feedforward/Kv", () -> null == settings ? 0 : settings.feedforward.getKv(), this::setFFKv);
+  //       "feedforward/Kv", () -> null == settings ? 0 : settings.feedforward.getKv(),
+  // this::setFFKv);
   //   builder.addDoubleProperty(
-  //       "feedforward/Ka", () -> null == settings ? 0 : settings.feedforward.getKa(), this::setFFKa);
+  //       "feedforward/Ka", () -> null == settings ? 0 : settings.feedforward.getKa(),
+  // this::setFFKa);
   // }
 
   private void setFFKs(double Ks) {

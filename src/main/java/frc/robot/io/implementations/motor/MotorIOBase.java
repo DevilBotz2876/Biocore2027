@@ -1,10 +1,9 @@
 package frc.robot.io.implementations.motor;
 
-import org.wpilib.math.util.MathUtil;
+import frc.robot.io.interfaces.MotorIO;
 import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.util.Units;
 import org.wpilib.system.RobotController;
-import frc.robot.io.interfaces.MotorIO;
 
 /**
  * The MotorIOBase abstract class implements a *software* based position and velocity PID for all

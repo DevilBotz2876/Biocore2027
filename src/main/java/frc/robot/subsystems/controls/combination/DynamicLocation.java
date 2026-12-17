@@ -2,9 +2,9 @@ package frc.robot.subsystems.controls.combination;
 
 import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.path.PathConstraints;
+import org.wpilib.command2.Command;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.command2.Command;
 
 public enum DynamicLocation {
   ORIGIN("Origin", 0.0, 0.0),

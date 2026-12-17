@@ -1,9 +1,9 @@
 package frc.robot.commands.common.motor;
 
-import org.wpilib.command2.Command;
-import org.wpilib.command2.Subsystem;
 import frc.robot.subsystems.interfaces.Motor;
 import java.util.function.DoubleSupplier;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.Subsystem;
 
 public class MotorBringUpCommand extends Command {
   Motor motor;

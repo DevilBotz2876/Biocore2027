@@ -14,7 +14,5 @@ public class AutoControls {
   }
 
   public static void registerNamedCommands(
-      AutoRoutineSettings autoSettings,
-      DriverControlsSettings driverSettings) {
-  }
+      AutoRoutineSettings autoSettings, DriverControlsSettings driverSettings) {}
 }

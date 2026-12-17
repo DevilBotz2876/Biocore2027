@@ -1,5 +1,10 @@
 package frc.robot.subsystems.implementations.vision.camera;
 
+import java.util.Properties;
+import java.util.function.Supplier;
+import org.photonvision.simulation.PhotonCameraSim;
+import org.photonvision.simulation.SimCameraProperties;
+import org.photonvision.simulation.VisionSystemSim;
 import org.wpilib.fields.Field;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
@@ -7,18 +12,10 @@ import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.math.geometry.Translation3d;
 import org.wpilib.math.util.Units;
-import java.util.Properties;
-import java.util.function.Supplier;
-import org.photonvision.simulation.PhotonCameraSim;
-import org.photonvision.simulation.SimCameraProperties;
-import org.photonvision.simulation.VisionSystemSim;
 
 public class CameraPhotonSim extends CameraPhoton {
   public static CameraPhotonSim createCameraPhotonSim(
-      Properties properties,
-      String name,
-      Field field,
-      Supplier<Pose2d> poseSupplier) {
+      Properties properties, String name, Field field, Supplier<Pose2d> poseSupplier) {
 
     Transform3d robotToCamera =
         new Transform3d(
@@ -75,7 +72,6 @@ public class CameraPhotonSim extends CameraPhoton {
     simVision.addCamera(simCamera, robotToCamera);
     simCamera.enableDrawWireframe(true);
   }
-  ;
 
   @Override
   public void update(CameraInputs inputs) {

@@ -6,11 +6,9 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.signals.InvertedValue;
 import com.ctre.phoenix6.signals.NeutralModeValue;
-
-import org.wpilib.hardware.bus.CANPort;
-import org.wpilib.math.util.MathUtil;
-import org.wpilib.units.Units;
 import java.util.Properties;
+import org.wpilib.hardware.bus.CANPort;
+import org.wpilib.units.Units;
 
 public class MotorIOTalonFx extends MotorIOBase {
   public static class TalonFxSettings {
@@ -165,7 +163,6 @@ public class MotorIOTalonFx extends MotorIOBase {
   @Override
   public void resetEncoder(double positionRad) {
     motorFx.setPosition(
-        org.wpilib.math.util.Units.radiansToRotations(
-            positionRad * motorSettings.motor.gearing));
+        org.wpilib.math.util.Units.radiansToRotations(positionRad * motorSettings.motor.gearing));
   }
 }

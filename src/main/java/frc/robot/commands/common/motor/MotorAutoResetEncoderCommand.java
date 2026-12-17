@@ -1,8 +1,8 @@
 package frc.robot.commands.common.motor;
 
-import org.wpilib.command2.Command;
 import frc.robot.subsystems.interfaces.Motor;
 import java.util.function.BooleanSupplier;
+import org.wpilib.command2.Command;
 
 public class MotorAutoResetEncoderCommand extends Command {
   private final Motor motor;

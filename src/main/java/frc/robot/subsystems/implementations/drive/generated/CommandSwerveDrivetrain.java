@@ -7,26 +7,23 @@ import com.ctre.phoenix6.Utils;
 import com.ctre.phoenix6.swerve.SwerveDrivetrainConstants;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import org.wpilib.math.linalg.Matrix;
-import org.wpilib.math.geometry.Pose2d;
-import org.wpilib.math.geometry.Rotation2d;
-import org.wpilib.math.numbers.N1;
-import org.wpilib.math.numbers.N3;
-import org.wpilib.driverstation.MatchState;
-import org.wpilib.driverstation.RobotState;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchType;
-import org.wpilib.driverstation.DriverStationErrors;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.system.Notifier;
-import org.wpilib.system.RobotController;
-import org.wpilib.system.Timer;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.Subsystem;
-import org.wpilib.command2.sysid.SysIdRoutine;
 import frc.robot.subsystems.implementations.drive.generated.GeneratedTunerSwerveDrivetrain.TunerSwerveDrivetrain;
 import java.util.Optional;
 import java.util.function.Supplier;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.Subsystem;
+import org.wpilib.command2.sysid.SysIdRoutine;
+import org.wpilib.driverstation.Alliance;
+import org.wpilib.driverstation.MatchState;
+import org.wpilib.driverstation.RobotState;
+import org.wpilib.math.geometry.Pose2d;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.linalg.Matrix;
+import org.wpilib.math.numbers.N1;
+import org.wpilib.math.numbers.N3;
+import org.wpilib.system.Notifier;
+import org.wpilib.system.RobotController;
+import org.wpilib.system.Timer;
 
 /**
  * Class that extends the Phoenix 6 SwerveDrivetrain class and implements Subsystem so it can easily
@@ -220,14 +217,13 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
      */
     if (!m_hasAppliedOperatorPerspective || RobotState.isDisabled()) {
       MatchState.getAlliance()
-          .ifPresent(
-              allianceColor -> {
-                setOperatorForwardDirection(
-                    allianceColor == Alliance.RED
-                        ? kRedAlliancePerspectiveRotation
-                        : kBlueAlliancePerspectiveRotation);
-                m_hasAppliedOperatorPerspective = true;
-              });
+          .ifPresent(allianceColor -> {
+            setOperatorForwardDirection(
+                allianceColor == Alliance.RED
+                    ? kRedAlliancePerspectiveRotation
+                    : kBlueAlliancePerspectiveRotation);
+            m_hasAppliedOperatorPerspective = true;
+          });
     }
   }
 
@@ -236,15 +232,14 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
 
     /* Run simulation at a faster rate so PID gains behave more reasonably */
     m_simNotifier =
-        new Notifier(
-            () -> {
-              final double currentTime = Utils.getCurrentTimeSeconds();
-              double deltaTime = currentTime - m_lastSimTime;
-              m_lastSimTime = currentTime;
+        new Notifier(() -> {
+          final double currentTime = Utils.getCurrentTimeSeconds();
+          double deltaTime = currentTime - m_lastSimTime;
+          m_lastSimTime = currentTime;
 
-              /* use the measured time delta, get battery voltage from WPILib */
-              updateSimState(deltaTime, RobotController.getBatteryVoltage());
-            });
+          /* use the measured time delta, get battery voltage from WPILib */
+          updateSimState(deltaTime, RobotController.getBatteryVoltage());
+        });
     m_simNotifier.startPeriodic(kSimLoopPeriod);
   }
 
@@ -257,7 +252,9 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
    */
   @Override
   public void addVisionMeasurement(Pose2d visionRobotPoseMeters, double timestampSeconds) {
-    super.addVisionMeasurement(visionRobotPoseMeters, (Utils.getCurrentTimeSeconds() - Timer.getMonotonicTimestamp())  + (timestampSeconds));
+    super.addVisionMeasurement(
+        visionRobotPoseMeters,
+        (Utils.getCurrentTimeSeconds() - Timer.getMonotonicTimestamp()) + (timestampSeconds));
   }
 
   /**
@@ -279,7 +276,9 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
       double timestampSeconds,
       Matrix<N3, N1> visionMeasurementStdDevs) {
     super.addVisionMeasurement(
-        visionRobotPoseMeters, (Utils.getCurrentTimeSeconds() - Timer.getMonotonicTimestamp())  + (timestampSeconds), visionMeasurementStdDevs);
+        visionRobotPoseMeters,
+        (Utils.getCurrentTimeSeconds() - Timer.getMonotonicTimestamp()) + (timestampSeconds),
+        visionMeasurementStdDevs);
   }
 
   /**
@@ -290,6 +289,7 @@ public class CommandSwerveDrivetrain extends TunerSwerveDrivetrain implements Su
    */
   @Override
   public Optional<Pose2d> samplePoseAt(double timestampSeconds) {
-    return super.samplePoseAt((Utils.getCurrentTimeSeconds() - Timer.getMonotonicTimestamp())  + (timestampSeconds));
+    return super.samplePoseAt(
+        (Utils.getCurrentTimeSeconds() - Timer.getMonotonicTimestamp()) + (timestampSeconds));
   }
 }

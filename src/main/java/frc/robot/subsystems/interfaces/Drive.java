@@ -1,11 +1,11 @@
 package frc.robot.subsystems.interfaces;
 
-import org.wpilib.math.linalg.Matrix;
+import org.wpilib.command2.Command;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.math.linalg.Matrix;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
-import org.wpilib.command2.Command;
 
 public interface Drive {
   public static class Constants {
@@ -40,14 +40,12 @@ public interface Drive {
   public double getMaxAngularSpeed();
 
   public default void setFieldOrientedDrive(boolean enable) {}
-  ;
 
   public default boolean isFieldOrientedDrive() {
     return false;
   }
 
   public default void resetOdometry() {}
-  ;
 
   public default void setPoseToMatchField() {}
 
@@ -74,7 +72,6 @@ public interface Drive {
   }
 
   public default void setPose(Pose2d pose) {}
-  ;
 
   public default double getAngle() {
     return 0;

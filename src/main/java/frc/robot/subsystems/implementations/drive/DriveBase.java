@@ -1,11 +1,11 @@
 package frc.robot.subsystems.implementations.drive;
 
-import org.wpilib.math.kinematics.ChassisVelocities;
-import org.wpilib.telemetry.Telemetry;
+import frc.robot.subsystems.interfaces.Drive;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
 import org.wpilib.command2.SubsystemBase;
-import frc.robot.subsystems.interfaces.Drive;
+import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.telemetry.Telemetry;
 
 public class DriveBase extends SubsystemBase implements Drive {
   public static class Constants {
@@ -37,6 +37,6 @@ public class DriveBase extends SubsystemBase implements Drive {
 
   @Override
   public void periodic() {
-      Telemetry.log(getName(), this);
+    Telemetry.log(getName(), this);
   }
 }

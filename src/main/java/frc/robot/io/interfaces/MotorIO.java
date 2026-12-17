@@ -1,7 +1,7 @@
 package frc.robot.io.interfaces;
 
-import org.wpilib.math.controller.PIDController;
 import org.littletonrobotics.junction.AutoLog;
+import org.wpilib.math.controller.PIDController;
 
 /**
  * This is a generic definition for the Motor IO interface. All motor controllers (SparkMax, Talon,

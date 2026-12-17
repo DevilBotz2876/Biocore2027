@@ -2,19 +2,19 @@ package frc.robot.subsystems.implementations.motor;
 
 import static org.wpilib.units.Units.Volts;
 
+import frc.robot.io.interfaces.MotorIO;
+import frc.robot.io.interfaces.MotorIOInputsAutoLogged;
+import frc.robot.subsystems.interfaces.Motor;
+import org.littletonrobotics.junction.Logger;
+import org.wpilib.command2.Command;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.command2.sysid.SysIdRoutine;
+import org.wpilib.driverstation.RobotState;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.math.trajectory.TrapezoidProfile.State;
 import org.wpilib.telemetry.Telemetry;
 import org.wpilib.tunable.Tunables;
-import org.wpilib.command2.Command;
-import org.wpilib.command2.SubsystemBase;
-import org.wpilib.command2.sysid.SysIdRoutine;
-import frc.robot.io.interfaces.MotorIO;
-import frc.robot.io.interfaces.MotorIOInputsAutoLogged;
-import frc.robot.subsystems.interfaces.Motor;
-import org.littletonrobotics.junction.Logger;
-import org.wpilib.driverstation.RobotState;
 
 /**
  * The MotorSubsystem class implements the basic functionality of a generic mechanism that uses a
@@ -39,8 +39,8 @@ public class MotorSubsystem extends SubsystemBase implements Motor {
                 null,
                 null,
                 null,
-                (state) -> Logger.recordOutput(getName() + "/SysIdState", state.toString())),
-            new SysIdRoutine.Mechanism((voltage) -> runVoltage(voltage.in(Volts)), null, this));
+                state -> Logger.recordOutput(getName() + "/SysIdState", state.toString())),
+            new SysIdRoutine.Mechanism(voltage -> runVoltage(voltage.in(Volts)), null, this));
 
     Tunables.publish(getName() + "/PID", io.getPid());
 
@@ -49,12 +49,9 @@ public class MotorSubsystem extends SubsystemBase implements Motor {
     Tunables.publish(
         getName() + "/SysID/Dynamic Reverse", sysIdDynamic(SysIdRoutine.Direction.REVERSE));
     Tunables.publish(
-        getName() + "/SysID/Quasistatic Forward",
-        sysIdQuasistatic(SysIdRoutine.Direction.FORWARD));
+        getName() + "/SysID/Quasistatic Forward", sysIdQuasistatic(SysIdRoutine.Direction.FORWARD));
     Tunables.publish(
-        getName() + "/SysID/Quasistatic Reverse",
-        sysIdQuasistatic(SysIdRoutine.Direction.REVERSE));
-
+        getName() + "/SysID/Quasistatic Reverse", sysIdQuasistatic(SysIdRoutine.Direction.REVERSE));
   }
 
   @Override

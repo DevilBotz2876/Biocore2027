@@ -2,6 +2,7 @@ plugins {
     id "java"
     id "application"
     id "org.wpilib.GradleRIO" version "2027.0.0-alpha-8"
+    id "com.diffplug.spotless" version "8.12.0"
 }
 
 java {
@@ -40,7 +41,7 @@ deploy {
                     files = project.fileTree('src/main/deploy')
                     directory = '/home/systemcore/deploy'
                     deleteOldFiles = false // Change to true to delete files on systemcore that no
-                                           // longer exist in deploy directory of this project
+                    // longer exist in deploy directory of this project
                 }
             }
         }
@@ -118,7 +119,7 @@ task(replayWatch, type: JavaExec) {
 }
 // END: AdvantageKit
 
-
+// START: DEVILBOTZ TASKS
 tasks.addRule("Pattern: DBBuildPathPlanner-<PROFILE>: builds the robot with the given profile. Requires a corresponding .properties file in \"src/main/resources\".") { String taskName ->
     if (taskName.startsWith("DBBuildPathPlanner-")){
         def settingsFile = taskName - "DBBuildPathPlanner-"
@@ -133,13 +134,13 @@ tasks.addRule("Pattern: DBBuildPathPlanner-<PROFILE>: builds the robot with the 
             }
 
             // copy properties file over and build
-            println "Building robot with profile \""  + settingsFile + "\"..."
-            from ('src/main/resources/pathplanner/'){
+            println "Building robot with profile \"" + settingsFile + "\"..."
+            from('src/main/resources/pathplanner/'){
                 include settingsFile + ".json"
             }
 
             into 'src/main/deploy/pathplanner/'
-            rename (settingsFile + ".json", "settings.json")
+            rename(settingsFile + ".json", "settings.json")
         }
     }
 }
@@ -158,13 +159,13 @@ tasks.addRule("Pattern: DBBuild-<PROFILE>: builds the robot with the given profi
             }
 
             // copy properties file over and build
-            println "Building robot with profile \""  + configFile + "\"..."
-            from ('src/main/resources'){
+            println "Building robot with profile \"" + configFile + "\"..."
+            from('src/main/resources'){
                 include configFile + ".properties"
             }
 
             into 'src/main/deploy'
-            rename (configFile + ".properties", "robot_config.properties")
+            rename(configFile + ".properties", "robot_config.properties")
             dependsOn build
         }
     }
@@ -201,3 +202,60 @@ tasks.register("clean-profiles"){
         include '*.properties'
     }
 }
+// END: DEVILBOTZ TASKS
+
+// START: Setup spotless
+
+// Configure the spotless settings for the various file types (java, gradle, xml, etc)
+spotless {
+    java {
+        target fileTree('.') {
+            include '**/*.java'
+            exclude '**/build/**', '**/build-*/**'
+        }
+        toggleOffOn()
+        googleJavaFormat()
+        removeUnusedImports()
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+    groovyGradle {
+        target fileTree('.') {
+            include '**/*.gradle'
+            exclude '**/build/**', '**/build-*/**'
+        }
+        greclipse()
+        leadingTabsToSpaces(4)
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+    format 'xml', {
+        target fileTree('.') {
+            include '**/*.xml'
+            exclude '**/build/**', '**/build-*/**'
+        }
+        eclipseWtp('xml')
+        trimTrailingWhitespace()
+        leadingTabsToSpaces(2)
+        endWithNewline()
+    }
+    format 'misc', {
+        target fileTree('.') {
+            include '**/*.md', '**/.gitignore'
+            exclude '**/build/**', '**/build-*/**'
+        }
+        trimTrailingWhitespace()
+        leadingTabsToSpaces(2)
+        endWithNewline()
+    }
+}
+
+// Disable automatics spotless execution during a build
+// By default, spotless is configured to run during a build. This is generally undesirable because we don't want formatting errors to cause build failures and hinder developent, debugging, and testing. We generally want to run and apply the spotless changes prior to committing and/or pushing the code to a source code repository (e.g. git)
+if (!('spotlessCheck' in gradle.startParameter.taskNames)) {
+    spotlessJavaCheck.enabled = false
+    spotlessGroovyGradleCheck.enabled = false
+    spotlessXmlCheck.enabled = false
+    spotlessMiscCheck.enabled = false
+}
+// END: Setup spotless
