@@ -10,6 +10,7 @@ import frc.robot.commands.common.elevator.ElevatorCommand;
 import frc.robot.commands.common.elevator.ElevatorToPosition;
 import frc.robot.commands.common.motor.MotorAutoResetEncoderCommand;
 import frc.robot.commands.common.motor.MotorAutoResetEncoderCommand.MotorAutoResetEncoderSettings;
+import frc.robot.commands.common.motor.MotorBringUpCommand;
 import frc.robot.subsystems.interfaces.Elevator;
 import frc.robot.subsystems.interfaces.Motor;
 
@@ -25,15 +26,15 @@ public class ElevatorControls {
     SubsystemBase subsystem = (SubsystemBase) elevator;
     subsystem.setDefaultCommand(
         // Override controller if new setupController. need to be fixed
-        // new MotorBringUpCommand(
-        // (Motor) elevator,
-        new ElevatorCommand(
-            elevator,
+        new MotorBringUpCommand(
+        (Motor) elevator,
+        // new ElevatorCommand(
+        //     elevator,
             () -> {
               if (controller.dpadRight().getAsBoolean()) {
-                return 0.1;
+                return 1;
               } else if (controller.dpadLeft().getAsBoolean()) {
-                return -0.1;
+                return -1;
               }
               return 0.0;
             }));

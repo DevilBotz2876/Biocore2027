@@ -38,7 +38,6 @@ public class RobotContainer {
     } catch (Exception e) {
       System.out.println(e);
     }
-    System.out.println("HELLO\n\n\n\n\n\n\n\n");
 
     String robotName = robotProperties.getProperty("robot.name", "UNKNOWN");
     robotConfig = new RobotConfig(robotProperties);

@@ -38,6 +38,7 @@ import frc.robot.subsystems.controls.combination.DriverControls;
 import frc.robot.subsystems.controls.combination.DriverControls.DefenseControlsSettings;
 import frc.robot.subsystems.controls.combination.DriverControls.DriverControlsSettings;
 import frc.robot.subsystems.controls.drive.DriveControls;
+import frc.robot.subsystems.controls.elevator.ElevatorControls;
 import frc.robot.subsystems.controls.flywheel.FlywheelControls;
 import frc.robot.subsystems.implementations.drive.DriveBase;
 import frc.robot.subsystems.implementations.drive.DriveSwerveCTRE;
@@ -132,6 +133,7 @@ public class RobotConfig {
         DriverControlsSettings.getDriverControlsSettings(properties);
     DriveControls.setupController(drive, mainController);
     FlywheelControls.setupController(flywheel, mainController);
+    ElevatorControls.setupController(elevator, mainController);
 
 
     if (Boolean.parseBoolean(properties.getProperty("robot.isDefenseBot", "false"))) {
