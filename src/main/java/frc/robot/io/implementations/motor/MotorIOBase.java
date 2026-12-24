@@ -2,7 +2,7 @@ package frc.robot.io.implementations.motor;
 
 import frc.robot.io.interfaces.MotorIO;
 import org.wpilib.math.controller.PIDController;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.system.RobotController;
 
 /**
@@ -39,9 +39,10 @@ public abstract class MotorIOBase implements MotorIO {
   @Override
   public void updateInputs(MotorIOInputs inputs) {
     /* Conversion of native units to friendlier human readable units */
-    inputs.velocityDegreesPerSec = Units.radiansToDegrees(inputs.velocityRadPerSec);
-    inputs.velocityRPMs = Units.radiansPerSecondToRotationsPerMinute(inputs.velocityRadPerSec);
-    inputs.positionDegrees = Units.radiansToDegrees(inputs.positionRad);
+    inputs.velocityDegreesPerSec = UnitConversions.radiansToDegrees(inputs.velocityRadPerSec);
+    inputs.velocityRPMs =
+        UnitConversions.radiansPerSecondToRotationsPerMinute(inputs.velocityRadPerSec);
+    inputs.positionDegrees = UnitConversions.radiansToDegrees(inputs.positionRad);
     inputs.velocityMetersPerSec = normalizePositionToMeters(inputs.velocityRadPerSec);
     inputs.positionMeters = normalizePositionToMeters(inputs.positionRad);
 

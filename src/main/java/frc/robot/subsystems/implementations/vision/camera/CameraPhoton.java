@@ -15,7 +15,7 @@ import org.wpilib.math.geometry.Pose3d;
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.math.geometry.Translation3d;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.tunable.TunableDouble;
 import org.wpilib.tunable.Tunables;
 
@@ -29,13 +29,13 @@ public class CameraPhoton extends CameraBase {
                 Double.parseDouble(properties.getProperty(name + ".robotToCamera.yMeters")),
                 Double.parseDouble(properties.getProperty(name + ".robotToCamera.zMeters"))),
             new Rotation3d(
-                Units.degreesToRadians(
+                UnitConversions.degreesToRadians(
                     Double.parseDouble(
                         properties.getProperty(name + ".robotToCamera.rollDegrees"))),
-                Units.degreesToRadians(
+                UnitConversions.degreesToRadians(
                     Double.parseDouble(
                         properties.getProperty(name + ".robotToCamera.pitchDegrees"))),
-                Units.degreesToRadians(
+                UnitConversions.degreesToRadians(
                     Double.parseDouble(
                         properties.getProperty(name + ".robotToCamera.yawDegrees")))));
 
@@ -69,15 +69,15 @@ public class CameraPhoton extends CameraBase {
     tunableRoll =
         Tunables.addDouble(
             "Vision/" + getName() + "/rols",
-            Units.radiansToDegrees(robotToCamera.getRotation().getX()));
+            UnitConversions.radiansToDegrees(robotToCamera.getRotation().getX()));
     tunablePitch =
         Tunables.addDouble(
             "Vision/" + getName() + "/pitch",
-            Units.radiansToDegrees(robotToCamera.getRotation().getY()));
+            UnitConversions.radiansToDegrees(robotToCamera.getRotation().getY()));
     tunableYaw =
         Tunables.addDouble(
             "Vision/" + getName() + "/yaw",
-            Units.radiansToDegrees(robotToCamera.getRotation().getZ()));
+            UnitConversions.radiansToDegrees(robotToCamera.getRotation().getZ()));
   }
 
   @Override
@@ -138,9 +138,9 @@ public class CameraPhoton extends CameraBase {
     double possibleTunedX = tunableX.get();
     double possibleTunedY = tunableY.get();
     double possibleTunedZ = tunableZ.get();
-    double possibleTunedRoll = Units.degreesToRadians(tunableRoll.get());
-    double possibleTunedYaw = Units.degreesToRadians(tunableYaw.get());
-    double possibleTunedPitch = Units.degreesToRadians(tunablePitch.get());
+    double possibleTunedRoll = UnitConversions.degreesToRadians(tunableRoll.get());
+    double possibleTunedYaw = UnitConversions.degreesToRadians(tunableYaw.get());
+    double possibleTunedPitch = UnitConversions.degreesToRadians(tunablePitch.get());
     Transform3d currentRobotToCamera = getRobotToCamera();
     if (possibleTunedX != currentRobotToCamera.getX()
         || possibleTunedY != currentRobotToCamera.getY()
@@ -202,9 +202,9 @@ public class CameraPhoton extends CameraBase {
     tunableX.set(transform3d.getX());
     tunableY.set(transform3d.getY());
     tunableZ.set(transform3d.getZ());
-    tunableRoll.set(Units.radiansToDegrees(transform3d.getRotation().getX()));
-    tunablePitch.set(Units.radiansToDegrees(transform3d.getRotation().getY()));
-    tunableYaw.set(Units.radiansToDegrees(transform3d.getRotation().getZ()));
+    tunableRoll.set(UnitConversions.radiansToDegrees(transform3d.getRotation().getX()));
+    tunablePitch.set(UnitConversions.radiansToDegrees(transform3d.getRotation().getY()));
+    tunableYaw.set(UnitConversions.radiansToDegrees(transform3d.getRotation().getZ()));
     super.setRobotToCamera(transform3d);
   }
 }

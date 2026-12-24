@@ -7,14 +7,23 @@
       "decKey": 568,
       "incKey": 564
     }, {
-      "decKey": 550,
-      "decayRate": 0,
-      "incKey": 563,
-      "keyRate": 0.01
+      "decKey": 513,
+      "incKey": 514
+    }, {
+      "decKey": 515,
+      "incKey": 516
+    }, {
+      "decayRate": 1,
+      "incKey": 562,
+      "keyRate": 1
+    }, {
+      "decayRate": 1,
+      "incKey": 560,
+      "keyRate": 1
     }],
-    "axisCount": 3,
-    "buttonCount": 4,
-    "buttonKeys": [571, 569, 548, 567],
+    "axisCount": 6,
+    "buttonCount": 16,
+    "buttonKeys": [556, 557, 555, 554, 563, 565, 570, 551, 553, 550, 566, 571, 569, 548, 567, 552],
     "povConfig": [{
       "keyDown": 614,
       "keyDownLeft": 613,
@@ -25,27 +34,13 @@
       "keyUpLeft": 619,
       "keyUpRight": 621
     }],
-    "povCount": 1
+    "povCount": 0
   }, {
-    "axisConfig": [{
-      "decKey": 555,
-      "incKey": 557
-    }, {
-      "decKey": 554,
-      "incKey": 556
-    }],
     "axisCount": 2,
     "buttonCount": 4,
     "buttonKeys": [558, 597, 599, 600],
     "povCount": 0
   }, {
-    "axisConfig": [{
-      "decKey": 513,
-      "incKey": 514
-    }, {
-      "decKey": 515,
-      "incKey": 516
-    }],
     "axisCount": 2,
     "buttonCount": 6,
     "buttonKeys": [521, 519, 517, 522, 520, 518],
@@ -55,5 +50,5 @@
     "buttonCount": 0,
     "povCount": 0
   }],
-  "robotJoysticks": [{"guid": "0300fa676d0400001dc2000014407801"}]
+  "robotJoysticks": [{"guid": "Keyboard0"}]
 }

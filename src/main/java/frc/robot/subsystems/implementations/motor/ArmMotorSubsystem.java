@@ -6,7 +6,8 @@ import org.littletonrobotics.junction.Logger;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.math.trajectory.TrapezoidProfile.State;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.trajectory.TrapezoidProfileSample;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.smartdashboard.Mechanism2d;
 import org.wpilib.smartdashboard.MechanismLigament2d;
 import org.wpilib.smartdashboard.MechanismRoot2d;
@@ -27,7 +28,7 @@ public class ArmMotorSubsystem extends MotorSubsystem implements Arm {
     super(io, "Arm[" + name + "]");
     this.settings = settings;
 
-    resetEncoder(Units.degreesToRadians(settings.startingAngleInDegrees));
+    resetEncoder(UnitConversions.degreesToRadians(settings.startingAngleInDegrees));
     setMotionProfileConstraintsDegrees(
         new Constraints(
             settings.maxVelocityInDegreesPerSecond,
@@ -46,7 +47,13 @@ public class ArmMotorSubsystem extends MotorSubsystem implements Arm {
 
   @Override
   public void periodic() {
-    if (motionProfileEnabled) {
+    super.periodic();
+    if (motionProfileEnabled && motionProfileConstraintsRad != null) {
+      TrapezoidProfileSample sample =
+          TrapezoidProfile.generate(motionProfileConstraintsRad, nextState, targetState)
+              .sampleAt(0.02);
+      nextState = new TrapezoidProfile.State(sample.position, sample.velocity);
+
       io.setPosition(
           nextState.position,
           settings.feedforward.calculate(nextState.position, nextState.velocity));
@@ -54,22 +61,19 @@ public class ArmMotorSubsystem extends MotorSubsystem implements Arm {
       Logger.recordOutput(getName() + "/targetMotionProfiledAngleRad", nextState.position);
       Logger.recordOutput(
           getName() + "/targetMotionProfiledAngleDegrees",
-          Units.radiansToDegrees(nextState.position));
+          UnitConversions.radiansToDegrees(nextState.position));
 
       Logger.recordOutput(getName() + "/targetMotionProfiledVelocityRadPerSec", nextState.velocity);
       Logger.recordOutput(
           getName() + "/targetMotionProfiledVelocityDegreesPerSec",
-          Units.radiansToDegrees(nextState.velocity));
-
-      nextState = motionProfile.calculate(0.02, nextState, targetState);
+          UnitConversions.radiansToDegrees(nextState.velocity));
     }
 
-    super.periodic();
     Logger.recordOutput(getName() + "/targetAngleRad", targetAngleRad);
     Logger.recordOutput(getName() + "/targetAngleDegrees", targetAngleDegrees);
 
     // We get the current angle of the motor and update the 2D sim accordingly
-    armSegment.setAngle(Units.radiansToDegrees(inputs.positionRad));
+    armSegment.setAngle(UnitConversions.radiansToDegrees(inputs.positionRad));
     Telemetry.log(getName() + "/2D Simulation", mech2d);
   }
 
@@ -80,17 +84,17 @@ public class ArmMotorSubsystem extends MotorSubsystem implements Arm {
 
   @Override
   public double getCurrentAngle() {
-    return Units.radiansToDegrees(inputs.positionRad);
+    return UnitConversions.radiansToDegrees(inputs.positionRad);
   }
 
   @Override
   public void setTargetAngle(double degrees) {
     this.targetAngleDegrees = degrees;
-    this.targetAngleRad = Units.degreesToRadians(targetAngleDegrees);
+    this.targetAngleRad = UnitConversions.degreesToRadians(targetAngleDegrees);
 
     targetState = new State(this.targetAngleRad, 0);
-    if (0 == nextState.velocity) {
-      nextState = motionProfile.calculate(0.02, new State(inputs.positionRad, 0), targetState);
+    if (!motionProfileEnabled) {
+      nextState = new TrapezoidProfile.State(inputs.positionRad, inputs.velocityRadPerSec);
     }
     motionProfileEnabled = true;
   }
@@ -172,8 +176,8 @@ public class ArmMotorSubsystem extends MotorSubsystem implements Arm {
     this.motionProfileConstraintsDegrees = motionProfileConstraintsDegrees;
     setMotionProfileConstraintsRad(
         new Constraints(
-            Units.degreesToRadians(motionProfileConstraintsDegrees.maxVelocity),
-            Units.degreesToRadians(motionProfileConstraintsDegrees.maxAcceleration)));
+            UnitConversions.degreesToRadians(motionProfileConstraintsDegrees.maxVelocity),
+            UnitConversions.degreesToRadians(motionProfileConstraintsDegrees.maxAcceleration)));
   }
 
   private void setFFKs(double Ks) {

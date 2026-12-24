@@ -147,10 +147,10 @@ public class MotorIOTalonFx extends MotorIOBase {
     // inputs.currentStatorAmps = motorFx.getStatorCurrent().getValueAsDouble();
 
     inputs.positionRad =
-        org.wpilib.math.util.Units.rotationsToRadians(
+        org.wpilib.math.util.UnitConversions.rotationsToRadians(
             motorFx.getPosition().getValueAsDouble() / motorSettings.motor.gearing);
     inputs.velocityRadPerSec =
-        org.wpilib.math.util.Units.rotationsToRadians(
+        org.wpilib.math.util.UnitConversions.rotationsToRadians(
             motorFx.getVelocity().getValueAsDouble() / motorSettings.motor.gearing);
 
     inputs.isConnected = motorFx.isConnected();
@@ -163,6 +163,7 @@ public class MotorIOTalonFx extends MotorIOBase {
   @Override
   public void resetEncoder(double positionRad) {
     motorFx.setPosition(
-        org.wpilib.math.util.Units.radiansToRotations(positionRad * motorSettings.motor.gearing));
+        org.wpilib.math.util.UnitConversions.radiansToRotations(
+            positionRad * motorSettings.motor.gearing));
   }
 }

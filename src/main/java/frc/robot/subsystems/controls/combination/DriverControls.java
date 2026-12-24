@@ -125,7 +125,7 @@ public class DriverControls {
   //   private static void setupSmartDashboardSpeedControl(
   //       SubsystemBase flywheelSubsystem, Flywheel flywheel) {
 
-  //     SmartDashboard.putNumber(flywheelSubsystem.getName() + "/Commands/Set Speed", 0.0);
+  //     Telemetry.log(flywheelSubsystem.getName() + "/Commands/Set Speed", 0.0);
   //     SmartDashboard.putData(
   //         flywheelSubsystem.getName() + "/Commands/Run at set RPM",
   //         new FlywheelToVelocity(

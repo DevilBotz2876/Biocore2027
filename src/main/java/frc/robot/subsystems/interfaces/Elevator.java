@@ -25,7 +25,7 @@ public interface Elevator {
     public Color8Bit color = new Color8Bit(Color.WHITE);
 
     // Elevator Simulation Settings
-    public DCMotor motor = DCMotor.getNEO(1);
+    public DCMotor motor = DCMotor.getNeo(1);
     public boolean simulateGravity = true;
     public double carriageMassKg =
         1.0; // The weight of the moveable portion of the elevator mechanism

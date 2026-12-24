@@ -25,7 +25,7 @@ public class MotorIOStub extends MotorIOBase {
     this.simpleMotorSettings = simpleMotorSettings;
 
     // 2026: used LinearSystemId.createDCMotorSystem
-    // revmoved in 2027 but logic copied over
+    // revmoved in 2027, copied over from 2026
     LinearSystem<N2, N1, N2> DCMotorSystem =
         new LinearSystem<>(
             MatBuilder.fill(
@@ -62,7 +62,7 @@ public class MotorIOStub extends MotorIOBase {
     motorSim.update(0.02);
 
     inputs.appliedVolts = appliedVolts;
-    inputs.currentAmps = motorSim.getCurrentDraw();
+    inputs.currentAmps = motorSim.getMotorCurrent();
     inputs.velocityRadPerSec = motorSim.getAngularVelocity();
     inputs.positionRad = motorSim.getAngularPosition();
     inputs.accelerationRadPerSecSq = motorSim.getAngularAcceleration();

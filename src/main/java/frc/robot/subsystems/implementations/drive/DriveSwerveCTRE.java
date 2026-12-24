@@ -4,27 +4,22 @@ import static org.wpilib.units.Units.*;
 
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-import com.pathplanner.lib.auto.AutoBuilder;
-import com.pathplanner.lib.config.PIDConstants;
-import com.pathplanner.lib.config.RobotConfig;
-import com.pathplanner.lib.controllers.PPHolonomicDriveController;
 import frc.robot.config.game.rebuilt2026.tunerConstants.TunerConstants;
 import frc.robot.io.interfaces.DriveIO;
 import frc.robot.io.interfaces.DriveIOInputsAutoLogged;
 import frc.robot.io.interfaces.ModuleIOInputsAutoLogged;
 import frc.robot.subsystems.implementations.drive.generated.CommandSwerveDrivetrain;
+import frc.robot.subsystems.implementations.drive.generated.CommandSwerveDrivetrain.SysIdTarget;
 import java.util.Properties;
 import org.littletonrobotics.junction.Logger;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.sysid.SysIdRoutine.Direction;
-import org.wpilib.driverstation.Alliance;
-import org.wpilib.driverstation.MatchState;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import org.wpilib.math.linalg.Matrix;
 import org.wpilib.math.numbers.N1;
 import org.wpilib.math.numbers.N3;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.tunable.Tunables;
 
 // A wrapper of the DriveBase around the generated CommandSwerveDrivetrain subsystem from the CTRE
@@ -97,59 +92,91 @@ public class DriveSwerveCTRE extends DriveBase {
     pathApplyRobotVelocity = new SwerveRequest.ApplyRobotVelocity();
 
     // SETUP PATHPLANNER
-    RobotConfig config = null;
-    try {
-      config = RobotConfig.fromGUISettings();
-    } catch (Exception e) {
-      // Handle exception as needed
-      e.printStackTrace();
-    }
+    // RobotConfig config = null;
+    // try {
+    //   config = RobotConfig.fromGUISettings();
+    // } catch (Exception e) {
+    //   // Handle exception as needed
+    //   e.printStackTrace();
+    // }
 
-    // Configure AutoBuilder last
-    if (config != null) {
-      AutoBuilder.configure(
-          this::getPose, // Robot pose supplier
-          this::resetOdometry, // Method to reset odometry (will be called if your auto has a
-          // starting pose)
-          () ->
-              drivetrain.getState().Velocity, // ChassisVelocities supplier. MUST BE ROBOT RELATIVE
-          (velocity, feedforwards) -> {
-            drivetrain.setControl(
-                pathApplyRobotVelocity
-                    .withVelocity(velocity.discretize(0.020))
-                    .withWheelForceFeedforwardsX(feedforwards.robotRelativeForcesXNewtons())
-                    .withWheelForceFeedforwardsY(feedforwards.robotRelativeForcesYNewtons()));
-          }, // Method that will drive the robot given ROBOT RELATIVE ChassisVelocities. Also
-          // optionally
-          // outputs individual module feedforwards
-          new PPHolonomicDriveController( // PPHolonomicController is the built in path following
-              // controller for holonomic drive trains
-              new PIDConstants(15.0, 0.0, 0.0), // Translation PID constants
-              new PIDConstants(3.0, 0.0, 0.0) // Rotation PID constants
-              ),
-          config, // The robot configuration
-          () -> {
-            // Boolean supplier that controls when the path will be mirrored for the red alliance
-            // This will flip the path being followed to the red side of the field.
-            // THE ORIGIN WILL REMAIN ON THE BLUE SIDE
+    // // Configure AutoBuilder last
+    // if (config != null) {
+    //   AutoBuilder.configure(
+    //       this::getPose, // Robot pose supplier
+    //       this::resetOdometry, // Method to reset odometry (will be called if your auto has a
+    //       // starting pose)
+    //       () ->
+    //           drivetrain.getState().Velocity, // ChassisVelocities supplier. MUST BE ROBOT
+    // RELATIVE
+    //       (velocity, feedforwards) -> {
+    //         drivetrain.setControl(
+    //             pathApplyRobotVelocity
+    //                 .withVelocity(velocity.discretize(0.020))
+    //                 .withWheelForceFeedforwardsX(feedforwards.robotRelativeForcesXNewtons())
+    //                 .withWheelForceFeedforwardsY(feedforwards.robotRelativeForcesYNewtons()));
+    //       }, // Method that will drive the robot given ROBOT RELATIVE ChassisVelocities. Also
+    //       // optionally
+    //       // outputs individual module feedforwards
+    //       new PPHolonomicDriveController( // PPHolonomicController is the built in path following
+    //           // controller for holonomic drive trains
+    //           new PIDConstants(15.0, 0.0, 0.0), // Translation PID constants
+    //           new PIDConstants(3.0, 0.0, 0.0) // Rotation PID constants
+    //           ),
+    //       config, // The robot configuration
+    //       () -> {
+    //         // Boolean supplier that controls when the path will be mirrored for the red alliance
+    //         // This will flip the path being followed to the red side of the field.
+    //         // THE ORIGIN WILL REMAIN ON THE BLUE SIDE
 
-            var alliance = MatchState.getAlliance();
-            if (alliance.isPresent()) {
-              return alliance.get() == Alliance.RED;
-            }
-            return false;
-          },
-          this // Reference to this subsystem to set requirements
-          );
-    }
+    //         var alliance = MatchState.getAlliance();
+    //         if (alliance.isPresent()) {
+    //           return alliance.get() == Alliance.RED;
+    //         }
+    //         return false;
+    //       },
+    //       this // Reference to this subsystem to set requirements
+    //       );
+    // }
+
     Tunables.publish(
-        getName() + "/Sysid/Dyanmic Forward", drivetrain.sysIdDynamic(Direction.FORWARD));
+        getName() + "/Sysid/Translation/Dyanmic Forward",
+        drivetrain.sysIdDynamic(SysIdTarget.Translation, Direction.FORWARD));
     Tunables.publish(
-        getName() + "/Sysid/Dyanmic Reverse", drivetrain.sysIdDynamic(Direction.REVERSE));
+        getName() + "/Sysid/Translation/Dyanmic Reverse",
+        drivetrain.sysIdDynamic(SysIdTarget.Translation, Direction.REVERSE));
     Tunables.publish(
-        getName() + "/Sysid/Quasistatic Forward", drivetrain.sysIdQuasistatic(Direction.FORWARD));
+        getName() + "/Sysid/Translation/Quasistatic Forward",
+        drivetrain.sysIdQuasistatic(SysIdTarget.Translation, Direction.FORWARD));
     Tunables.publish(
-        getName() + "/Sysid/Quasistatic Reverse", drivetrain.sysIdQuasistatic(Direction.REVERSE));
+        getName() + "/Sysid/Translation/Quasistatic Reverse",
+        drivetrain.sysIdQuasistatic(SysIdTarget.Translation, Direction.REVERSE));
+
+    Tunables.publish(
+        getName() + "/Sysid/Rotation/Dyanmic Forward",
+        drivetrain.sysIdDynamic(SysIdTarget.Rotation, Direction.FORWARD));
+    Tunables.publish(
+        getName() + "/Sysid/Rotation/Dyanmic Reverse",
+        drivetrain.sysIdDynamic(SysIdTarget.Rotation, Direction.REVERSE));
+    Tunables.publish(
+        getName() + "/Sysid/Rotation/Quasistatic Forward",
+        drivetrain.sysIdQuasistatic(SysIdTarget.Rotation, Direction.FORWARD));
+    Tunables.publish(
+        getName() + "/Sysid/Rotation/Quasistatic Reverse",
+        drivetrain.sysIdQuasistatic(SysIdTarget.Rotation, Direction.REVERSE));
+
+    Tunables.publish(
+        getName() + "/Sysid/Steer/Dyanmic Forward",
+        drivetrain.sysIdDynamic(SysIdTarget.Steer, Direction.FORWARD));
+    Tunables.publish(
+        getName() + "/Sysid/Steer/Dyanmic Reverse",
+        drivetrain.sysIdDynamic(SysIdTarget.Steer, Direction.REVERSE));
+    Tunables.publish(
+        getName() + "/Sysid/Steer/Quasistatic Forward",
+        drivetrain.sysIdQuasistatic(SysIdTarget.Steer, Direction.FORWARD));
+    Tunables.publish(
+        getName() + "/Sysid/Steer/Quasistatic Reverse",
+        drivetrain.sysIdQuasistatic(SysIdTarget.Steer, Direction.REVERSE));
   }
 
   @Override
@@ -261,7 +288,7 @@ public class DriveSwerveCTRE extends DriveBase {
   }
 
   public void setMaxSpeed(double linearMPS, double angularRPS) {
-    this.settings.maxAngularRateRadiansPerSecond = Units.rotationsToRadians(angularRPS);
+    this.settings.maxAngularRateRadiansPerSecond = UnitConversions.rotationsToRadians(angularRPS);
     this.settings.maxSpeedMetersPerSecond = linearMPS;
     driveFieldCentric
         .withDeadband(this.settings.maxSpeedMetersPerSecond * 0.1)

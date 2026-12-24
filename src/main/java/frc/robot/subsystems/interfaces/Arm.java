@@ -25,7 +25,7 @@ public interface Arm {
     public Color8Bit color = new Color8Bit(Color.WHITE);
 
     // Motor Arm Simulation Settings
-    public DCMotor motor = DCMotor.getNEO(1);
+    public DCMotor motor = DCMotor.getNeo(1);
     public boolean simulateGravity = true;
     public double armLengthInMeters = 0.5;
     public double armMassInKg = 1;

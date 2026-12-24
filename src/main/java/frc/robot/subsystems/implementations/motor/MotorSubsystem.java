@@ -10,7 +10,6 @@ import org.wpilib.command2.Command;
 import org.wpilib.command2.SubsystemBase;
 import org.wpilib.command2.sysid.SysIdRoutine;
 import org.wpilib.driverstation.RobotState;
-import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.math.trajectory.TrapezoidProfile.State;
 import org.wpilib.telemetry.Telemetry;
@@ -24,7 +23,7 @@ public class MotorSubsystem extends SubsystemBase implements Motor {
   protected final MotorIO io;
   protected final MotorIOInputsAutoLogged inputs = new MotorIOInputsAutoLogged();
   private final SysIdRoutine sysId;
-  protected TrapezoidProfile motionProfile;
+  protected Constraints motionProfileConstraintsRad;
   protected State targetState = new State(0, 0);
   protected State nextState = new State(0, 0);
   protected boolean motionProfileEnabled = false;
@@ -62,6 +61,7 @@ public class MotorSubsystem extends SubsystemBase implements Motor {
 
     if (RobotState.isDisabled()) {
       runVoltage(0);
+      nextState = new State(inputs.positionRad, 0.0);
     }
     Telemetry.log(getName(), this);
   }
@@ -91,6 +91,7 @@ public class MotorSubsystem extends SubsystemBase implements Motor {
   @Override
   public void resetEncoder(double positionRad) {
     io.resetEncoder(positionRad);
+    nextState = new State(positionRad, 0.0);
   }
 
   private Command sysIdQuasistatic(SysIdRoutine.Direction direction) {
@@ -102,6 +103,6 @@ public class MotorSubsystem extends SubsystemBase implements Motor {
   }
 
   protected void setMotionProfileConstraintsRad(Constraints motionProfileConstraintsRad) {
-    motionProfile = new TrapezoidProfile(motionProfileConstraintsRad);
+    this.motionProfileConstraintsRad = motionProfileConstraintsRad;
   }
 }

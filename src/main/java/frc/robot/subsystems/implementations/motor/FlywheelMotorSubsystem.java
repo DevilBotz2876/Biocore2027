@@ -5,7 +5,7 @@ import frc.robot.subsystems.interfaces.Flywheel;
 import java.util.ArrayList;
 import java.util.List;
 import org.littletonrobotics.junction.Logger;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.smartdashboard.Mechanism2d;
 import org.wpilib.smartdashboard.MechanismLigament2d;
 import org.wpilib.smartdashboard.MechanismRoot2d;
@@ -72,14 +72,14 @@ public class FlywheelMotorSubsystem extends MotorSubsystem implements Flywheel {
 
   @Override
   public double getCurrentVelocity() {
-    return Units.radiansPerSecondToRotationsPerMinute(inputs.velocityRadPerSec);
+    return UnitConversions.radiansPerSecondToRotationsPerMinute(inputs.velocityRadPerSec);
   }
 
   @Override
   public void setTargetVelocity(double velocityRPMs) {
     this.targetVelocityRPMs = velocityRPMs;
     this.targetVelocityRadPerSec =
-        Units.rotationsPerMinuteToRadiansPerSecond(this.targetVelocityRPMs);
+        UnitConversions.rotationsPerMinuteToRadiansPerSecond(this.targetVelocityRPMs);
     io.setVelocity(
         this.targetVelocityRadPerSec, settings.feedforward.calculate(this.targetVelocityRadPerSec));
   }

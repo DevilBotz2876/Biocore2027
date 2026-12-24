@@ -4,12 +4,12 @@ import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.Pigeon2;
 import com.ctre.phoenix6.hardware.TalonFX;
 import com.ctre.phoenix6.swerve.SwerveModule;
-import com.pathplanner.lib.util.FlippingUtil;
+// import com.pathplanner.lib.util.FlippingUtil;
 import frc.robot.subsystems.implementations.drive.generated.CommandSwerveDrivetrain;
 import org.littletonrobotics.junction.AutoLog;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Translation3d;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 
 public class DriveIO {
   @AutoLog
@@ -71,21 +71,21 @@ public class DriveIO {
     inputs.poseX = inputs.pose.getTranslation().getX();
     inputs.poseY = inputs.pose.getTranslation().getY();
     inputs.poseRotInDegrees = inputs.pose.getRotation().getDegrees();
-    inputs.flippedPose = FlippingUtil.flipFieldPose(inputs.pose);
-    inputs.flippedPoseX = inputs.flippedPose.getTranslation().getX();
-    inputs.flippedPoseY = inputs.flippedPose.getTranslation().getY();
-    inputs.flippedPoseRotInDegrees = inputs.flippedPose.getRotation().getDegrees();
+    // inputs.flippedPose = FlippingUtil.flipFieldPose(inputs.pose);
+    // inputs.flippedPoseX = inputs.flippedPose.getTranslation().getX();
+    // inputs.flippedPoseY = inputs.flippedPose.getTranslation().getY();
+    // inputs.flippedPoseRotInDegrees = inputs.flippedPose.getRotation().getDegrees();
 
-    Pigeon2 pigeon = drivetrain.getPigeon2();
+    Pigeon2 pigeon = drivetrain.getPigeon();
     inputs.pigeonYaw = pigeon.getYaw().getValue().baseUnitMagnitude();
     inputs.pigeonRoll = pigeon.getRoll().getValue().baseUnitMagnitude();
     inputs.pigeonPitch = pigeon.getPitch().getValue().baseUnitMagnitude();
-    inputs.pigeonAccelerationX = pigeon.getAccelerationX().getValue().baseUnitMagnitude();
-    inputs.pigeonAccelerationY = pigeon.getAccelerationY().getValue().baseUnitMagnitude();
-    inputs.pigeonAccelerationZ = pigeon.getAccelerationZ().getValue().baseUnitMagnitude();
-    inputs.pigeonAccumGyroX = pigeon.getAccumGyroX().getValue().baseUnitMagnitude();
-    inputs.pigeonAccumGyroY = pigeon.getAccumGyroY().getValue().baseUnitMagnitude();
-    inputs.pigeonAccumGyroZ = pigeon.getAccumGyroZ().getValue().baseUnitMagnitude();
+    // inputs.pigeonAccelerationX = pigeon.getAccelerationX().getValue().baseUnitMagnitude();
+    // inputs.pigeonAccelerationY = pigeon.getAccelerationY().getValue().baseUnitMagnitude();
+    // inputs.pigeonAccelerationZ = pigeon.getAccelerationZ().getValue().baseUnitMagnitude();
+    // inputs.pigeonAccumGyroX = pigeon.getAccumGyroX().getValue().baseUnitMagnitude();
+    // inputs.pigeonAccumGyroY = pigeon.getAccumGyroY().getValue().baseUnitMagnitude();
+    // inputs.pigeonAccumGyroZ = pigeon.getAccumGyroZ().getValue().baseUnitMagnitude();
     inputs.pigeonIsConnected = pigeon.isConnected();
 
     for (int i = 0; i < 4; i++) {
@@ -93,14 +93,15 @@ public class DriveIO {
       ModuleIOInputs moduleInput = moduleInputs[i];
 
       moduleInput.cancoderPositionRad =
-          Units.rotationsToRadians(module.getEncoder().getPosition().getValueAsDouble());
+          UnitConversions.rotationsToRadians(module.getEncoder().getPosition().getValueAsDouble());
       moduleInput.cancoderConnected = module.getEncoder().isConnected();
 
       moduleInput.driveConnected = module.getDriveMotor().isConnected();
       moduleInput.drivePositionRad =
-          Units.rotationsToRadians(module.getDriveMotor().getPosition().getValueAsDouble());
+          UnitConversions.rotationsToRadians(
+              module.getDriveMotor().getPosition().getValueAsDouble());
       moduleInput.driveVelocityRadPerSec =
-          Units.rotationsPerMinuteToRadiansPerSecond(
+          UnitConversions.rotationsPerMinuteToRadiansPerSecond(
               module.getDriveMotor().getVelocity().getValueAsDouble());
       moduleInput.driveAcceleration =
           module.getDriveMotor().getAcceleration().getValueAsDouble()
@@ -118,9 +119,10 @@ public class DriveIO {
 
       moduleInput.steerConnected = module.getSteerMotor().isConnected();
       moduleInput.steerPositionRad =
-          Units.rotationsToRadians(module.getSteerMotor().getPosition().getValueAsDouble());
+          UnitConversions.rotationsToRadians(
+              module.getSteerMotor().getPosition().getValueAsDouble());
       moduleInput.steerVelocityRadPerSec =
-          Units.rotationsPerMinuteToRadiansPerSecond(
+          UnitConversions.rotationsPerMinuteToRadiansPerSecond(
               module.getSteerMotor().getVelocity().getValueAsDouble());
       moduleInput.steerAcceleration =
           module.getSteerMotor().getAcceleration().getValueAsDouble()

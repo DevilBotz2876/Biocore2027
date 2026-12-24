@@ -1,6 +1,6 @@
 package frc.robot.config.game.rebuilt2026;
 
-import com.pathplanner.lib.auto.AutoBuilder;
+// import com.pathplanner.lib.auto.AutoBuilder;
 import frc.robot.Robot;
 import frc.robot.config.game.rebuilt2026.tunerConstants.TunerConstants;
 import frc.robot.io.implementations.motor.MotorIOArmStub;
@@ -12,6 +12,7 @@ import frc.robot.io.implementations.motor.MotorIOSparkMax.SparkMaxSettings;
 import frc.robot.io.implementations.motor.MotorIOStub;
 import frc.robot.io.implementations.motor.MotorIOTalonFx;
 import frc.robot.io.implementations.motor.MotorIOTalonFx.TalonFxSettings;
+import frc.robot.subsystems.controls.arm.ArmControls;
 import frc.robot.subsystems.controls.combination.AutoControls;
 import frc.robot.subsystems.controls.combination.AutoControls.AutoRoutineSettings;
 import frc.robot.subsystems.controls.combination.DriverControls;
@@ -103,14 +104,14 @@ public class RobotConfig {
         AutoRoutineSettings autoRoutineSettings =
             AutoRoutineSettings.getAutoRoutineSettings(robotProperties);
         AutoControls.registerNamedCommands(autoRoutineSettings, driverSettings);
-        this.autoChooser =
-            AutoBuilder.buildAutoChooserWithOptionsModifier(stream -> {
-              stream =
-                  stream.filter(auto ->
-                      auto.getName()
-                          .startsWith(properties.getProperty("robot.name").toLowerCase() + "-"));
-              return stream;
-            });
+        // this.autoChooser =
+        //     AutoBuilder.buildAutoChooserWithOptionsModifier(stream -> {
+        //       stream =
+        //           stream.filter(auto ->
+        //               auto.getName()
+        //                   .startsWith(properties.getProperty("robot.name").toLowerCase() + "-"));
+        //       return stream;
+        //     });
       }
     }
 
@@ -126,6 +127,7 @@ public class RobotConfig {
     DriveControls.setupController(drive, mainController);
     FlywheelControls.setupController(flywheel, mainController);
     ElevatorControls.setupController(elevator, mainController);
+    ArmControls.setupController(arm, mainController);
 
     if (Boolean.parseBoolean(properties.getProperty("robot.isDefenseBot", "false"))) {
       DriverControls.setupDefenseController(

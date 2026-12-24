@@ -6,6 +6,7 @@ import org.littletonrobotics.junction.Logger;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.math.trajectory.TrapezoidProfile.State;
+import org.wpilib.math.trajectory.TrapezoidProfileSample;
 
 public class SimpleMotorSubsystem extends MotorSubsystem implements SimpleMotor {
   private final SimpleMotorSettings settings;
@@ -26,16 +27,19 @@ public class SimpleMotorSubsystem extends MotorSubsystem implements SimpleMotor 
 
   @Override
   public void periodic() {
-    if (motionProfileEnabled) {
+    super.periodic();
+    if (motionProfileEnabled && motionProfileConstraintsRad != null) {
+      TrapezoidProfileSample sample =
+          TrapezoidProfile.generate(motionProfileConstraintsRad, nextState, targetState)
+              .sampleAt(0.02);
+      nextState = new TrapezoidProfile.State(sample.position, sample.velocity);
+
       io.setPosition(nextState.position, settings.feedforward.calculate(nextState.velocity));
 
       Logger.recordOutput(getName() + "/targetMotionProfiledPositionRad", nextState.position);
       Logger.recordOutput(getName() + "/targetMotionProfiledVelocityRadPerSec", nextState.velocity);
-
-      nextState = motionProfile.calculate(0.02, nextState, targetState);
     }
 
-    super.periodic();
     Logger.recordOutput(getName() + "/targetPositionRad", targetPositionRad);
   }
 
@@ -54,8 +58,8 @@ public class SimpleMotorSubsystem extends MotorSubsystem implements SimpleMotor 
     this.targetPositionRad = positionRad;
 
     targetState = new State(this.targetPositionRad, 0);
-    if (0 == nextState.velocity) {
-      nextState = motionProfile.calculate(0.02, new State(inputs.positionRad, 0), targetState);
+    if (!motionProfileEnabled) {
+      nextState = new TrapezoidProfile.State(inputs.positionRad, inputs.velocityRadPerSec);
     }
     motionProfileEnabled = true;
   }

@@ -17,10 +17,10 @@ public class MotorIOFlywheelStub extends MotorIOBase {
 
     flywheelSim =
         new FlywheelSim(
-            Models.flywheelFromPhysicalConstants(
+            Models.angularVelocityFromPhysicalConstants(
                 flywheelSettings.motor,
-                motorSettings.motor.gearing,
-                flywheelSettings.moiKgMetersSquared),
+                flywheelSettings.moiKgMetersSquared,
+                motorSettings.motor.gearing),
             flywheelSettings.motor);
   }
 
@@ -35,7 +35,7 @@ public class MotorIOFlywheelStub extends MotorIOBase {
     flywheelSim.update(0.02);
 
     inputs.appliedVolts = appliedVolts;
-    inputs.currentAmps = flywheelSim.getCurrentDraw();
+    inputs.currentAmps = flywheelSim.getMotorCurrent();
     inputs.velocityRadPerSec = flywheelSim.getAngularVelocity();
     inputs.accelerationRadPerSecSq = flywheelSim.getAngularAcceleration();
 

@@ -11,7 +11,7 @@ import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Rotation3d;
 import org.wpilib.math.geometry.Transform3d;
 import org.wpilib.math.geometry.Translation3d;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 
 public class CameraPhotonSim extends CameraPhoton {
   public static CameraPhotonSim createCameraPhotonSim(
@@ -24,13 +24,13 @@ public class CameraPhotonSim extends CameraPhoton {
                 Double.parseDouble(properties.getProperty(name + ".robotToCamera.yMeters")),
                 Double.parseDouble(properties.getProperty(name + ".robotToCamera.zMeters"))),
             new Rotation3d(
-                Units.degreesToRadians(
+                UnitConversions.degreesToRadians(
                     Double.parseDouble(
                         properties.getProperty(name + ".robotToCamera.rollDegrees"))),
-                Units.degreesToRadians(
+                UnitConversions.degreesToRadians(
                     Double.parseDouble(
                         properties.getProperty(name + ".robotToCamera.pitchDegrees"))),
-                Units.degreesToRadians(
+                UnitConversions.degreesToRadians(
                     Double.parseDouble(
                         properties.getProperty(name + ".robotToCamera.yawDegrees")))));
 

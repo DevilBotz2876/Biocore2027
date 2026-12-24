@@ -43,7 +43,7 @@ public class MotorIOElevatorStub extends MotorIOBase {
     elevatorSim.update(0.02);
 
     inputs.appliedVolts = appliedVolts;
-    inputs.currentAmps = elevatorSim.getCurrentDraw();
+    inputs.currentAmps = elevatorSim.getMotorCurrent();
     inputs.velocityRadPerSec = elevatorSim.getVelocity() / settings.motor.drumRadiusMeters;
     inputs.positionRad = elevatorSim.getPosition() / settings.motor.drumRadiusMeters;
 

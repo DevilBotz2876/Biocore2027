@@ -6,6 +6,7 @@ import org.littletonrobotics.junction.Logger;
 import org.wpilib.math.trajectory.TrapezoidProfile;
 import org.wpilib.math.trajectory.TrapezoidProfile.Constraints;
 import org.wpilib.math.trajectory.TrapezoidProfile.State;
+import org.wpilib.math.trajectory.TrapezoidProfileSample;
 import org.wpilib.smartdashboard.Mechanism2d;
 import org.wpilib.smartdashboard.MechanismLigament2d;
 import org.wpilib.smartdashboard.MechanismRoot2d;
@@ -61,7 +62,13 @@ public class ElevatorMotorSubsystem extends MotorSubsystem implements Elevator {
 
   @Override
   public void periodic() {
-    if (motionProfileEnabled) {
+    super.periodic();
+    if (motionProfileEnabled && motionProfileConstraintsRad != null) {
+      TrapezoidProfileSample sample =
+          TrapezoidProfile.generate(motionProfileConstraintsRad, nextState, targetState)
+              .sampleAt(0.02);
+      nextState = new TrapezoidProfile.State(sample.position, sample.velocity);
+
       io.setPosition(nextState.position, settings.feedforward.calculate(nextState.velocity));
 
       Logger.recordOutput(getName() + "/targetMotionProfiledHeightRad", nextState.position);
@@ -72,11 +79,8 @@ public class ElevatorMotorSubsystem extends MotorSubsystem implements Elevator {
       Logger.recordOutput(
           getName() + "/targetMotionProfiledVelocityMetersPerSec",
           io.normalizePositionToMeters(nextState.velocity));
-
-      nextState = motionProfile.calculate(0.02, nextState, targetState);
     }
 
-    super.periodic();
     Logger.recordOutput(getName() + "/targetHeightMeters", targetHeightMeters);
     Logger.recordOutput(getName() + "/targetHeightRad", targetHeightRad);
 
@@ -101,10 +105,8 @@ public class ElevatorMotorSubsystem extends MotorSubsystem implements Elevator {
     this.targetHeightRad = io.normalizePositionToRad(this.targetHeightMeters);
 
     targetState = new State(this.targetHeightRad, 0);
-    if (0 == nextState.velocity) {
-      nextState =
-          motionProfile.calculate(
-              0.02, new State(inputs.positionRad, inputs.velocityRadPerSec), targetState);
+    if (!motionProfileEnabled) {
+      nextState = new TrapezoidProfile.State(inputs.positionRad, inputs.velocityRadPerSec);
     }
     motionProfileEnabled = true;
   }

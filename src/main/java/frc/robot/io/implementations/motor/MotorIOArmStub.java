@@ -1,7 +1,7 @@
 package frc.robot.io.implementations.motor;
 
 import frc.robot.subsystems.interfaces.Arm.ArmSettings;
-import org.wpilib.math.util.Units;
+import org.wpilib.math.util.UnitConversions;
 import org.wpilib.simulation.SingleJointedArmSim;
 
 /**
@@ -22,10 +22,10 @@ public class MotorIOArmStub extends MotorIOBase {
             motorSettings.motor.gearing,
             SingleJointedArmSim.estimateMOI(armSettings.armLengthInMeters, armSettings.armMassInKg),
             armSettings.armLengthInMeters,
-            Units.degreesToRadians(armSettings.minAngleInDegrees),
-            Units.degreesToRadians(armSettings.maxAngleInDegrees),
+            UnitConversions.degreesToRadians(armSettings.minAngleInDegrees),
+            UnitConversions.degreesToRadians(armSettings.maxAngleInDegrees),
             armSettings.simulateGravity,
-            Units.degreesToRadians(armSettings.startingAngleInDegrees));
+            UnitConversions.degreesToRadians(armSettings.startingAngleInDegrees));
 
     this.armSettings = armSettings;
   }
@@ -41,18 +41,18 @@ public class MotorIOArmStub extends MotorIOBase {
     armSim.update(0.02);
 
     inputs.appliedVolts = appliedVolts;
-    inputs.currentAmps = armSim.getCurrentDraw();
+    inputs.currentAmps = armSim.getMotorCurrent();
     inputs.velocityRadPerSec = armSim.getVelocity();
     inputs.positionRad = armSim.getAngle();
 
     // Simulate limit switch behavior
-    if (Units.radiansToDegrees(armSim.getAngle()) <= armSettings.minAngleInDegrees + 1) {
+    if (UnitConversions.radiansToDegrees(armSim.getAngle()) <= armSettings.minAngleInDegrees + 1) {
       inputs.reverseLimit = true;
     } else {
       inputs.reverseLimit = false;
     }
 
-    if (Units.radiansToDegrees(armSim.getAngle()) >= armSettings.maxAngleInDegrees - 1) {
+    if (UnitConversions.radiansToDegrees(armSim.getAngle()) >= armSettings.maxAngleInDegrees - 1) {
       inputs.forwardLimit = true;
     } else {
       inputs.forwardLimit = false;

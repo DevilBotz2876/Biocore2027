@@ -1,17 +1,16 @@
 package frc.robot.io.implementations.motor;
 
-import com.revrobotics.PersistMode;
-import com.revrobotics.RelativeEncoder;
-import com.revrobotics.ResetMode;
-import com.revrobotics.spark.SparkClosedLoopController;
-import com.revrobotics.spark.SparkLowLevel.MotorType;
-import com.revrobotics.spark.SparkMax;
-import com.revrobotics.spark.config.SparkBaseConfig;
-import com.revrobotics.spark.config.SparkMaxConfig;
+// import com.revrobotics.PersistMode;
+// import com.revrobotics.RelativeEncoder;
+// import com.revrobotics.ResetMode;
+// import com.revrobotics.spark.SparkClosedLoopController;
+// import com.revrobotics.spark.SparkLowLevel.MotorType;
+// import com.revrobotics.spark.SparkMax;
+// import com.revrobotics.spark.config.SparkBaseConfig;
+// import com.revrobotics.spark.config.SparkMaxConfig;
 import java.util.Properties;
 import org.wpilib.hardware.bus.CANPort;
 import org.wpilib.hardware.discrete.DigitalInput;
-import org.wpilib.math.util.Units;
 
 /** A "SparkMax" controller implementation of a MotorIO */
 public class MotorIOSparkMax extends MotorIOBase {
@@ -53,10 +52,10 @@ public class MotorIOSparkMax extends MotorIOBase {
   MotorIOBaseSettings motorSettings;
 
   // SparkMax Controller
-  private final SparkMax motor;
-  private final RelativeEncoder encoder;
-  private final SparkClosedLoopController pid;
-  SparkMaxConfig motorConfig = new SparkMaxConfig();
+  // private final SparkMax motor;
+  // private final RelativeEncoder encoder;
+  // private final SparkClosedLoopController pid;
+  // SparkMaxConfig motorConfig = new SparkMaxConfig();
 
   DigitalInput reverseLimit = null;
   DigitalInput forwardLimit = null;
@@ -86,51 +85,52 @@ public class MotorIOSparkMax extends MotorIOBase {
         throw new Error("CAN PORT ID does not fall in range 0-4");
     }
 
-    motor = new SparkMax(port, sparkMaxSettings.canDeviceId, MotorType.kBrushless);
-    // Set motor to brake mode so shooter stops spinning immediately
+    // motor = new SparkMax(port, sparkMaxSettings.canDeviceId, MotorType.kBrushless);
+    // // Set motor to brake mode so shooter stops spinning immediately
 
-    motorConfig
-        .inverted(motorSettings.motor.inverted)
-        .smartCurrentLimit(
-            sparkMaxSettings.stallCurrentLimitAmps, sparkMaxSettings.freeCurrentLimitAmps)
-        .secondaryCurrentLimit(sparkMaxSettings.secondaryCurrentLimitAmps)
-        .idleMode(SparkBaseConfig.IdleMode.kBrake);
+    // motorConfig
+    //     .inverted(motorSettings.motor.inverted)
+    //     .smartCurrentLimit(
+    //         sparkMaxSettings.stallCurrentLimitAmps, sparkMaxSettings.freeCurrentLimitAmps)
+    //     .secondaryCurrentLimit(sparkMaxSettings.secondaryCurrentLimitAmps)
+    //     .idleMode(SparkBaseConfig.IdleMode.kBrake);
 
-    motorConfig.closedLoop.pid(
-        motorSettings.pid.getP(), motorSettings.pid.getI(), motorSettings.pid.getD());
+    // motorConfig.closedLoop.pid(
+    //     motorSettings.pid.getP(), motorSettings.pid.getI(), motorSettings.pid.getD());
 
-    // Last thing we do is save all settings to flash on sparkmax
-    motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
-    encoder = motor.getEncoder();
-    pid = motor.getClosedLoopController();
+    // // Last thing we do is save all settings to flash on sparkmax
+    // motor.configure(motorConfig, ResetMode.kResetSafeParameters, PersistMode.kPersistParameters);
+    // encoder = motor.getEncoder();
+    // pid = motor.getClosedLoopController();
 
-    if (motorSettings.reverseLimitChannel > -1) {
-      reverseLimit = new DigitalInput(motorSettings.reverseLimitChannel);
-    }
-    if (motorSettings.forwardLimitChannel > -1) {
-      forwardLimit = new DigitalInput(motorSettings.forwardLimitChannel);
-    }
+    // if (motorSettings.reverseLimitChannel > -1) {
+    //   reverseLimit = new DigitalInput(motorSettings.reverseLimitChannel);
+    // }
+    // if (motorSettings.forwardLimitChannel > -1) {
+    //   forwardLimit = new DigitalInput(motorSettings.forwardLimitChannel);
+    // }
   }
 
   @Override
   public void updateInputs(MotorIOInputs inputs) {
-    inputs.appliedVolts = motor.getAppliedOutput().get() * motor.getBusVoltage().get();
-    inputs.currentAmps = motor.getOutputCurrent().get();
-    inputs.velocityRadPerSec =
-        Units.rotationsPerMinuteToRadiansPerSecond(
-            encoder.getVelocity().get() / motorSettings.motor.gearing);
-    inputs.positionRad =
-        Units.rotationsToRadians(encoder.getPosition().get() / motorSettings.motor.gearing);
-    inputs.forwardLimit = getForwardLimit();
-    inputs.reverseLimit = getReverseLimit();
+    // inputs.appliedVolts = motor.getAppliedOutput().get() * motor.getBusVoltage().get();
+    // inputs.currentAmps = motor.getOutputCurrent().get();
+    // inputs.velocityRadPerSec =
+    //     UnitConversions.rotationsPerMinuteToRadiansPerSecond(
+    //         encoder.getVelocity().get() / motorSettings.motor.gearing);
+    // inputs.positionRad =
+    //     UnitConversions.rotationsToRadians(encoder.getPosition().get() /
+    // motorSettings.motor.gearing);
+    // inputs.forwardLimit = getForwardLimit();
+    // inputs.reverseLimit = getReverseLimit();
 
-    super.updateInputs(inputs);
+    // super.updateInputs(inputs);
   }
 
   @Override
   public void setVoltage(double volts) {
     // Inversion is handled in the SparkMax Controller config, always set it to false
-    motor.setVoltage(calculateSafeVoltage(volts, false));
+    // motor.setVoltage(calculateSafeVoltage(volts, false));
   }
 
   /*
@@ -140,7 +140,7 @@ public class MotorIOSparkMax extends MotorIOBase {
 
     result =
         pid.setReference(
-            Units.radiansPerSecondToRotationsPerMinute(velocityRadPerSec),
+            UnitConversions.radiansPerSecondToRotationsPerMinute(velocityRadPerSec),
             ControlType.kMAXMotionVelocityControl,
             ClosedLoopSlot.kSlot0,
             ffVolts);
@@ -152,7 +152,7 @@ public class MotorIOSparkMax extends MotorIOBase {
     REVLibError result;
     result =
         pid.setReference(
-            Units.radiansToRotations(positionRad),
+            UnitConversions.radiansToRotations(positionRad),
             ControlType.kMAXMotionPositionControl,
             ClosedLoopSlot.kSlot0,
             ffVolts);
@@ -162,7 +162,8 @@ public class MotorIOSparkMax extends MotorIOBase {
 
   @Override
   public void resetEncoder(double positionRad) {
-    encoder.setPosition(Units.radiansToRotations(positionRad) * settings.motor.gearing);
+    // encoder.setPosition(UnitConversions.radiansToRotations(positionRad) *
+    // settings.motor.gearing);
   }
 
   private boolean getForwardLimit() {

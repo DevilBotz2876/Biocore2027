@@ -4,8 +4,6 @@
 
 package frc.robot;
 
-import com.pathplanner.lib.commands.FollowPathCommand;
-import com.pathplanner.lib.commands.PathfindingCommand;
 import frc.robot.util.DevilBotState;
 import frc.robot.util.DevilBotState.State;
 import org.littletonrobotics.junction.LoggedRobot;
@@ -50,16 +48,10 @@ public class Robot extends LoggedRobot {
     if (isReal()) {
       Logger.addDataReceiver(new WPILOGWriter()); // Log to a USB stick ("/U/logs")
       Logger.addDataReceiver(new NT4Publisher()); // Publish data to NetworkTables
+      Logger.setVendorLogDirectory("/home/systemcore/logs/"); // Capture vendor logs
     } else {
-      setUseTiming(false);
-      Logger.addDataReceiver(new WPILOGWriter("./"));
+      Logger.addDataReceiver(new WPILOGWriter("./logs/sim.wpilog").withNoCompression());
       Logger.addDataReceiver(new NT4Publisher());
-      // setUseTiming(false); // Run as fast as possible
-      // String logPath = LogFileUtil.findReplayLog(); // Pull the replay log from AdvantageScope
-      // (or prompt the user)
-      // Logger.setReplaySource(new WPILOGReader(logPath)); // Read replay log
-      // Logger.addDataReceiver(new WPILOGWriter(LogFileUtil.addPathSuffix(logPath, "_sim"))); //
-      // Save outputs to a new log
     }
 
     Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may
@@ -69,8 +61,8 @@ public class Robot extends LoggedRobot {
 
     // Warms up pathplanner commands so that first path does not have large delay
 
-    CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand());
-    CommandScheduler.getInstance().schedule(PathfindingCommand.warmupCommand());
+    // CommandScheduler.getInstance().schedule(FollowPathCommand.warmupCommand());
+    // CommandScheduler.getInstance().schedule(PathfindingCommand.warmupCommand());
 
     /* Start Webserver for Elastic Remote Layout JSON download */
     WebServer.start(5800, Filesystem.getDeployDirectory().getPath());
@@ -83,7 +75,7 @@ public class Robot extends LoggedRobot {
   }
 
   @Override
-  public void disabledInit() {
+  public void disabledStart() {
     DevilBotState.setState(State.DISABLED);
   }
 
@@ -91,10 +83,10 @@ public class Robot extends LoggedRobot {
   public void disabledPeriodic() {}
 
   @Override
-  public void disabledExit() {}
+  public void disabledEnd() {}
 
   @Override
-  public void autonomousInit() {
+  public void autonomousStart() {
     DevilBotState.setState(State.AUTO);
 
     m_autonomousCommand = m_robotContainer.getAutonomousCommand();
@@ -112,10 +104,10 @@ public class Robot extends LoggedRobot {
   public void autonomousPeriodic() {}
 
   @Override
-  public void autonomousExit() {}
+  public void autonomousEnd() {}
 
   @Override
-  public void teleopInit() {
+  public void teleopStart() {
     DevilBotState.setState(State.TELEOP);
 
     if (m_autonomousCommand != null) {
@@ -127,10 +119,10 @@ public class Robot extends LoggedRobot {
   public void teleopPeriodic() {}
 
   @Override
-  public void teleopExit() {}
+  public void teleopEnd() {}
 
   @Override
-  public void utilityInit() {
+  public void utilityStart() {
     DevilBotState.setState(State.TEST);
 
     CommandScheduler.getInstance().cancelAll();
@@ -143,5 +135,5 @@ public class Robot extends LoggedRobot {
   }
 
   @Override
-  public void utilityExit() {}
+  public void utilityEnd() {}
 }

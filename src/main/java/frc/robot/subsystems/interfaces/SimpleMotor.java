@@ -24,7 +24,7 @@ public interface SimpleMotor {
     public Color8Bit color = new Color8Bit(Color.WHITE);
 
     // Flywheel Simulation Settings
-    public DCMotor motor = DCMotor.getNEO(1);
+    public DCMotor motor = DCMotor.getNeo(1);
     public double moiKgMetersSquared = 0.025; // The moment of inertia of the winch
   }
 
